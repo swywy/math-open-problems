@@ -33,9 +33,9 @@ Each result is in a separate directory to preserve its toolchain and relative pa
 
 For result 05, the final [English research paper](problems/05-binomial-gcd-counterexamples/report/Unbounded.pdf) proves that for every prime $q$, positive integer $T$, and lower bound $B$, there exists an even $n>B$ with $q\parallel n$, neither a prime power nor of the form $2^r+2$, such that the central coprime band is nonempty, $np(n)\mid G(n)$, and $\nu_q(G(n))-\nu_q(np(n))\ge T$. The row can depend on $q,T,B$; the theorem does not assert simultaneous unbounded excess at all primes. The four roots of the stronger theorem passed Lean replay for 382 safe project declarations and an independent Nanoda check for 11,572 declarations including dependencies. Only `propext`, `Classical.choice`, and `Quot.sound` were reported as axioms. The separate explicit binary proof passed replay for 170 and Nanoda for 7,407 declarations; these counts overlap and should not be added. See [verification guide](problems/05-binomial-gcd-counterexamples/REPRODUCE.md) for the trust boundary. For result 01, the original Lean/PDF archive has been recovered byte-for-byte and its manifest of 67 files checked. The independent proof in `PROOF.md` is a separate exact-integer certificate; it is not represented as the original Lean proof.
 
-## 研究说明
+## Research Notes
 
-本仓库汇集五道公开数学研究问题的证明或反例。完整数学论证、实际机器核验日志、原始文献入口及复现代码分别保存在各题目录。原始问题作者并非本研究的合作者。未经同行评审，不能保证独立首创，亦未宣称解决超出各题所列范围的重大猜想。欢迎以精确命题和可复现证据为基础进行审查。
+This repository collects proofs or counterexamples for five open mathematical research problems. Complete mathematical arguments, machine-verification logs, original literature references, and reproducible code are stored in the directory for each problem. The original problem authors are not collaborators on this research. It has not been peer reviewed; independent originality is not guaranteed, and no claim is made to have solved major conjectures beyond the scope stated for each problem. Review is welcome on the basis of precise statements and reproducible evidence.
 
 Third-party software and materials retain their original notices and license terms. No blanket project license has been selected.
 
