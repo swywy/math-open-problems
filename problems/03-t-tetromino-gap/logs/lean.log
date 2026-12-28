@@ -1,0 +1,56 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Ternary.lean
+Geometry.lean
+Moves.lean
+Stripes.lean
+Packed.lean
+Invariant.lean
+Stream.lean
+Rules.lean
+Checkpoints.lean
+Hints.lean
+Small.lean
+'Strip.exact5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.exact7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.exact9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Eleven.lean
+'Strip.elevenCycle' depends on axioms: [propext]
+'Strip.exact11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Consequences.lean
+Combined.lean
+'Strip.allFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.allCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strip.periods' depends on axioms: [propext, Quot.sound]
+'Strip.bounds' depends on axioms: [propext, Quot.sound]
+'Strip.hochberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replaying in a fresh Std environment without Hints
+Ternary: checked 41, unsafe/partial omitted 0, 413 ms
+Geometry: checked 88, unsafe/partial omitted 0, 657 ms
+Moves: checked 107, unsafe/partial omitted 0, 662 ms
+  skip generated unsafe/partial declaration Strip.stripe._unsafe_rec
+Stripes: checked 39, unsafe/partial omitted 1, 332 ms
+Packed: checked 81, unsafe/partial omitted 0, 198 ms
+Invariant: checked 47, unsafe/partial omitted 0, 248 ms
+  skip generated unsafe/partial declaration Strip.Rule.stream._unsafe_rec
+  skip generated unsafe/partial declaration Strip.Rule.steps._unsafe_rec
+Stream: checked 115, unsafe/partial omitted 2, 425 ms
+Rules: checked 8, unsafe/partial omitted 0, 3 ms
+  skip generated unsafe/partial declaration Strip.Rule.block._unsafe_rec
+Checkpoints: checked 9, unsafe/partial omitted 1, 2 ms
+Small: checked 9, unsafe/partial omitted 0, 10015 ms
+Eleven: checked 75, unsafe/partial omitted 0, 13930 ms
+Consequences: checked 85, unsafe/partial omitted 0, 634 ms
+Combined: checked 7, unsafe/partial omitted 0, 25 ms
+Replay checked. 13 modules, 711 declarations including generated entries.
+Strip.allFour: #[propext, Quot.sound, Classical.choice]
+Strip.allCompact: #[propext, Quot.sound, Classical.choice]
+Strip.periods: #[propext, Quot.sound]
+Strip.bounds: #[propext, Quot.sound]
+Strip.hochberg: #[propext, Quot.sound, Classical.choice]
+Strip.exact5: #[propext, Quot.sound, Classical.choice]
+Strip.exact7: #[propext, Quot.sound, Classical.choice]
+Strip.exact9: #[propext, Quot.sound, Classical.choice]
+Strip.exact11: #[propext, Quot.sound, Classical.choice]
+Strip.elevenCycle: #[propext]
+Replay and axiom audit passed.
+elapsed=106.10s user=90.48s max_rss=2589.3MiB exit=0

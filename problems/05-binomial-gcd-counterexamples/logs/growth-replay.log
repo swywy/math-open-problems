@@ -1,0 +1,63 @@
+[replay]
+project module Chung.Base: 0 declarations
+project module Growth.Blocks: 58 declarations
+  excluded Growth.good._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.total._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.dot._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.cost._unsafe_rec (unsafe=false, partial=true)
+project module Growth.Primes: 21 declarations
+project module Growth.Energy: 12 declarations
+project module Growth.Ratio: 8 declarations
+project module Growth.Doubling: 9 declarations
+project module Growth.Cosets: 23 declarations
+  excluded Growth.sums._unsafe_rec (unsafe=false, partial=true)
+project module Growth.PowerCosets: 8 declarations
+project module Growth.Assign: 2 declarations
+project module Growth.Arrange: 21 declarations
+  excluded _private.Growth.Arrange.0.Growth.lists._unsafe_rec (unsafe=false, partial=true)
+project module Growth.Sparse: 33 declarations
+project module Growth.Carries: 32 declarations
+project module Chung.Forms: 55 declarations
+  excluded Chung.gap._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.value._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.mass._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.forms._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.Good._unsafe_rec (unsafe=false, partial=true)
+project module Chung.Band: 41 declarations
+project module Growth.Transfer: 31 declarations
+project module Growth.Width: 28 declarations
+project module Growth: 11 declarations
+modules=17, external direct imports=20, safe=382, unsafe/partial skipped=11
+replayed module Chung.Base: 0 safe declarations
+replayed module Growth.Blocks: 54 safe declarations
+replayed module Growth.Primes: 21 safe declarations
+replayed module Growth.Energy: 12 safe declarations
+replayed module Growth.Ratio: 8 safe declarations
+replayed module Growth.Doubling: 9 safe declarations
+replayed module Growth.Cosets: 22 safe declarations
+replayed module Growth.PowerCosets: 8 safe declarations
+replayed module Growth.Assign: 2 safe declarations
+replayed module Growth.Arrange: 20 safe declarations
+replayed module Growth.Sparse: 33 safe declarations
+replayed module Growth.Carries: 32 safe declarations
+replayed module Chung.Forms: 50 safe declarations
+replayed module Chung.Band: 41 safe declarations
+replayed module Growth.Transfer: 31 safe declarations
+replayed module Growth.Width: 28 safe declarations
+replayed module Growth: 11 safe declarations
+Rechecked all types and values against the input under their full names.
+checked: Growth.unbounded
+checked: Growth.infinitely_many
+checked: Growth.unbounded_excess
+checked: Growth.original
+checked: Growth.first_width
+checked: Growth.baseline_dvd
+checked: Growth.prime_for_powers
+checked: Growth.mixed_cosets
+checked: Growth.build_row
+checked: Growth.low_form
+Lean kernel replay PASS: 382 safe declarations, no project axioms.
+
+real	1m55.870s
+user	1m41.093s
+sys	0m32.409s

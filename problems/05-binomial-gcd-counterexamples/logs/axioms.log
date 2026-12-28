@@ -1,0 +1,5 @@
+'Chung.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chung.family_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chung.family_not_special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chung.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chung.refute_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

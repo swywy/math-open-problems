@@ -1,0 +1,5 @@
+Lean names in report footers checked against audit output 35
+Reference export digest matches both logs 83af161e8d2b89e8ad1ead36d61020d18b96ebcb4e48f383d77bcc3415833fdf
+Test counters and sample coverage agree 17 trace keys
+PDF pages 14 distinct HTTPS references 17
+PASS: document/log consistency only

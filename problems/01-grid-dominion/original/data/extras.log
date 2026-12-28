@@ -1,0 +1,9 @@
+PASS all 15 Lean rows match data/series.json
+PASS width 5, 495 vertices, 1616 arcs, cyclic SCCs {'cycle': 5}
+PASS width 6, 1673 vertices, 6755 arcs, cyclic SCCs {'cycle': 7}
+PASS width 7, 1731 vertices, 8301 arcs, cyclic SCCs {'branch': 3, 'cycle': 3}
+PASS 7 first-hit paths from representatives and 7 reflected paths
+PASS 0.580183012309407 < rho < 0.580183012309408
+PASS 1.723594070807965 < lambda < 1.723594070807966
+PASS 11.352253212592643 < C2 < 11.352253212592644
+PASS 57.968367779066243 < C3 < 57.968367779066244

@@ -1,0 +1,73 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'Growth.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.unbounded_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.first_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.baseline_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Growth.CommonDivisor : ℕ → ℕ → Prop :=
+fun n b => ∃ d, 1 < d ∧ ∀ (k : ℕ), b < k → k < n - b → d ∣ n.choose k
+def Growth.FirstWidth : ℕ → ℕ → Prop :=
+fun n b => Growth.CommonDivisor n b ∧ ∀ a < b, ¬Growth.CommonDivisor n a
+def Growth.Witness : ℕ → ℕ → ℕ → Prop :=
+fun q T n =>
+  2 < n ∧
+    q < n ∧
+      Even n ∧
+        ¬IsPrimePow n ∧
+          (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+            q ∣ n ∧
+              ¬q ^ 2 ∣ n ∧
+                n.factorization q = 1 ∧
+                  (∀ (k : ℕ), 1 < k → k + 1 < n → n.Coprime k → T + 2 ≤ (n.choose k).factorization q) ∧
+                    (∃ P p e, Chung.MaxPower n P p e) ∧
+                      ∀ (P p e : ℕ),
+                        Chung.MaxPower n P p e →
+                          (Chung.indices n P).Nonempty ∧
+                            0 < Chung.G n P ∧
+                              q ^ (T + 2) ∣ Chung.G n P ∧
+                                (n * p).factorization q + T ≤ (Chung.G n P).factorization q ∧
+                                  Chung.G n P ≠ n * p ∧
+                                    T ≤ Chung.δ n P p q ∧
+                                      ↑T ≤ Growth.excess n P p q ∧ Growth.FirstWidth n (n - P) ∧ n * p ∣ Chung.G n P
+Growth.unbounded (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) : ∃ n, B < n ∧ Growth.Witness q T n
+Growth.infinitely_many (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) : {n | Growth.Witness q T n}.Infinite
+Growth.unbounded_excess (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      2 < n ∧
+        Even n ∧
+          ¬IsPrimePow n ∧
+            (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+              q ∣ n ∧
+                ¬q ^ 2 ∣ n ∧
+                  (∃ P p e, Chung.MaxPower n P p e) ∧
+                    ∀ (P p e : ℕ),
+                      Chung.MaxPower n P p e →
+                        (Chung.indices n P).Nonempty ∧
+                          0 < Chung.G n P ∧
+                            Chung.G n P ≠ n * p ∧ ↑T ≤ ↑((Chung.G n P).factorization q) - ↑((n * p).factorization q)
+Growth.original (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      2 < n ∧
+        q < n ∧
+          Even n ∧
+            ¬IsPrimePow n ∧
+              (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+                q ∣ n ∧
+                  ¬q ^ 2 ∣ n ∧
+                    (∀ (k : ℕ), 1 < k → k + 1 < n → n.gcd k = 1 → T + 2 ≤ (n.choose k).factorization q) ∧
+                      (∃ P p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) ∧
+                        ∀ (P p e : ℕ),
+                          (Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) →
+                            have common := fun b => ∃ d, 1 < d ∧ ∀ (k : ℕ), b < k → k < n - b → d ∣ n.choose k;
+                            ∃ b,
+                              common b ∧
+                                (∀ a < b, ¬common a) ∧
+                                  b = n - P ∧
+                                    have I := {k ∈ Finset.range (n - b) | b < k ∧ n.gcd k = 1};
+                                    have g := (Finset.image n.choose I).gcd id;
+                                    I.Nonempty ∧
+                                      0 < g ∧
+                                        n * p ∣ g ∧ g ≠ n * p ∧ ↑T ≤ ↑(g.factorization q) - ↑((n * p).factorization q)

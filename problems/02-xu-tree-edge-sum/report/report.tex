@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{lmodern}
+\usepackage{xeCJK}
+\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs,array,tabularx}
+\usepackage{geometry,xcolor,fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\geometry{a4paper,top=25mm,bottom=24mm,left=24mm,right=24mm,headheight=23pt,headsep=9mm,footskip=12mm}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont[Scale=.94]{Latin Modern Mono}
+\setCJKmainfont[Scale=.94,BoldFont=Noto Serif CJK SC Bold]{Noto Serif CJK SC}
+\setCJKsansfont[Scale=.94,BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\setCJKmonofont[Scale=.94]{Noto Sans Mono CJK SC}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{clay}{HTML}{A44327}
+\definecolor{slate}{HTML}{435D70}
+\definecolor{ice}{HTML}{EDF6F5}
+\definecolor{rulec}{HTML}{BDCFCF}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={树的边差和恰取二项式系数的构造证明},
+ pdfauthor={公开数学问题研究计划},pdfsubject={Meiping Xu 2026 第七节的和存在性问题}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}公开数学问题研究计划\quad / \quad 02}
+\fancyhead[R]{\small\sffamily\color{slate}图论\quad 树的线性排列}
+\fancyfoot[L]{\small\sffamily\color{slate}2026 年 12 月 27 日\qquad 研究稿\quad · \quad 附可复核证明}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\enspace /\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt plus 0.5pt minus 0.3pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\topic}[3]{\clearpage\pdfbookmark[1]{#2}{topic#1}%
+{\sffamily\bfseries\color{teal}\small #3}\par\vspace{3pt}%
+{\sffamily\bfseries\fontsize{19}{25}\selectfont\color{ink}#1\quad #2\par}\vspace{8pt}}
+\newcommand{\subt}[1]{\par\addvspace{7pt}{\large\sffamily\bfseries\color{teal}#1\par}\nobreak\vspace{1pt}}
+\newcommand{\boldt}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\keyt}[1]{{\sffamily\bfseries\color{clay}#1}}
+\newcommand{\note}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\proofref}[1]{\par\vfill{\color{rulec}\hrule height .5pt}\vspace{3pt}%
+{\fontsize{9.25}{13}\selectfont\sffamily\color{slate}Lean 对照\quad {\ttfamily #1}\par}}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\tr}{\tau}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\m}[1]{\pmod{#1}}
+\newcommand{\qedsym}{\hfill\(\square\)}
+\newtcolorbox{claim}{enhanced,frame hidden,boxrule=0pt,colback=ice,sharp corners,
+  borderline west={2.1pt}{0pt}{teal},left=11pt,right=11pt,top=7pt,bottom=7pt,
+  before skip=8pt,after skip=8pt}
+\begin{document}
+\color{ink}
+\fontsize{11.8}{18.5}\selectfont
+\pdfbookmark[0]{树的边差和恰取二项式系数的构造证明}{main}
+{\sffamily\bfseries\color{teal}研究结论\quad / \quad Meiping Xu 于 2026 年提出的问题}\par
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{24.5}{34}\selectfont 每棵树都有边差和为 \(\binom n2\) 的标号\par}
+\vspace{6pt}
+\begin{claim}
+\boldt{定理}\quad 对每棵有 \(n\) 个顶点的有限树 \(T\)，存在双射
+\(\sigma:V(T)\to\{1,\ldots,n\}\)，使得
+\[
+  S(\sigma):=\sum_{\{u,v\}\in E(T)}\abs{\sigma(u)-\sigma(v)}
+           = \binom n2 = \frac{n(n-1)}2 .
+\]
+每条无向边计一次。结论包括单顶点树，对它取标号 1 即可。
+\end{claim}
+这是 \src{https://doi.org/10.3390/math14234367}{Xu 论文第 7 节第 14 页}提出的存在性问题。已有极值结果保证某个排列的边差和\boldt{至少}达到这个数。这里构造一个排列使它\boldt{恰好}达到。对边差是否互异没有要求，优美树猜想仍是更强的问题。
+\subt{一个恰好达到目标的排列}
+\begin{center}
+\includegraphics[width=.86\linewidth]{seven.pdf}
+\end{center}
+图中圆内是顶点标号，灰色小数码是边长。中心为 6，三条支路分别经过 4、1、2 到达 3、5、7。总和为
+\[
+ (2+1)+(5+4)+(4+5)=21=\binom72 .
+\]
+4 和 5 都出现了两次。所以这是一个符合本题要求、边长却没有取遍 1 到 6 的标号。
+\subt{证明路线}
+把两种颜色的顶点分列，把目标化成两个带权位置和相等。先用循环移位控制余数，再用整块平移控制实际大小。遇到不能直接相等的情况，只交换边界处的顶点和叶子。
+\note{第 2 至 9 节给出一般证明。第 10 至 13 节介绍实例、核验、实验与出处。检索截至 2026 年 12 月 27 日，未发现同题完整公开解答。这一检索结论不保证优先权。}
+
+\topic{2}{二分排列与一次区块交换}{结构化简}
+设 \(n\ge2\)，树的二分部为 \(X,Y\)，大小分别为 \(A+1,B+1\)。记顶点的\boldt{权}为其度数减一，
+\[
+ x_i=\deg(i)-1\ (i\in X),\qquad y_j=\deg(j)-1\ (j\in Y).
+\]
+每侧度数和都是边数 \(n-1\)，故 \(\sum_i x_i=B,\ \sum_j y_j=A\)。权为零恰好表示叶子。下文的整数区间均含端点，记 \(\tr(r)=\binom r2\)。
+
+先排完 \(X\)，再排 \(Y\)。取两侧从零开始的内部位置 \(p_i\in[0,A]\)、\(q_j\in[0,B]\)，各自互异。实际标号为 \(p_i+1\) 与 \(A+2+q_j\)。令
+\[
+ P=\sum_{i\in X}p_i x_i,\qquad Q=\sum_{j\in Y}q_j y_j .
+\]
+每条边的右端减去左端，长度为 \(A+1+q_j-p_i\)。按两侧顶点各自的度数合并同类项，得到
+\begin{align*}
+ S&=(A+1)(n-1)+\sum_j q_j(1+y_j)-\sum_i p_i(1+x_i)\\
+  &=(A+1)(n-1)+\tr(B+1)-\tr(A+1)+Q-P\\
+  &=\tr(n)+Q-P. \tag{1}
+\end{align*}
+因此，若能使 \(P=Q\) 就已完成。正权位置选好后，零权可填入任意空位。
+
+\subt{让少数叶子越过分界线}
+记 \(U\) 为 \(X\) 的末 \(k\) 个点，\(W\) 为 \(Y\) 的首 \(\ell\) 个点，\(X_0,Y_0\) 为两侧其余顶点。交换 \(U,W\)，各块内顺序不变。这仍给出一个双射。
+\begin{center}
+\includegraphics[width=.70\linewidth]{exchange.pdf}
+\end{center}
+以 \(D_U,D_W\) 表示两块的度数和，\(J\) 表示交换后 \(U,W\) 之间所有边的新长度之和。先按原来的方向计带符号长度，\(U\) 右移 \(\ell\) 格，\(W\) 左移 \(k\) 格。只有两块之间的边变成负长度。把负长度改回绝对值，得到
+\[
+ S'=\tr(n)+Q-P-\ell D_U-kD_W+2J . \tag{2}
+\]
+\boldt{关键限制}\quad 叶子跨过自己的邻点时，修正量由交换后两者的距离决定。
+\proofref{Xu.Rows.edges\_oriented, Xu.Rows.length\_identity, Xu.Rows.by\_exchange}
+
+\topic{3}{用循环移位指定加权和的余数}{算术工具}
+以下为长序列加权排列定理的循环群特例，亦可由 Grynkiewicz、Philipp 与 Ponomarenko 的定理 1.1 推出。这里给出用于形式化的自足证明。
+\begin{claim}
+\boldt{引理 1}\quad 设 \(m\ge1\)，有 \(r>m\) 个非负整数 \(w_i\)，允许重复。把互异位置 \(0,\ldots,r-1\) 分给这些项。给定非负整数偏移 \(c\) 和目标 \(b\)，存在排列使
+\(\ c+\sum_i p_i w_i\equiv b\m m\)，当且仅当以下条件成立。
+
+对每个 \(d\mid m\)，若所有 \(w_i\equiv a\m d\)，则 \(c+\tr(r)a\equiv b\m d\)。
+\end{claim}
+\boldt{证明}\quad 必要性由位置和为 \(\tr(r)\) 得到。对项数 \(r\) 作强归纳证明充分性。若所有项模 \(m\) 相同，任意排列即可。
+
+称去掉一项 \(w_e\) 为\boldt{可行}，若对每个 \(d\mid m\)，其余项模 \(d\) 全相同时，去掉的项也属于这个同余类。将其放到最后一个位置，偏移改为 \(c+(r-1)w_e\)。由 \(\tr(r)=\tr(r-1)+r-1\)，剩余问题对 \(m\) 及其每个正因数仍满足条件。
+
+若 \(r>m+1\)，取模 \(m\) 重复的一对，删去其中一个即可行。剩余项数仍大于 \(m\)，可直接归纳。现在设 \(r=m+1\)，\(H=\sum_i w_i\)。我们要找一次可行删除，同时要求 \(w_e\not\equiv H\m m\)。
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item 若没有项与 \(H\) 同余，仍可删去重复项之一。
+\item 若有与 \(H\) 同余的项，删去任意与 \(H\) 不同余的项。若剩余 \(m\) 项模 \(d\mid m\) 同余于 \(a\)，它们的和为 \(0\bmod d\)，故 \(w_e\equiv H\equiv a\m d\)。最后一个同余用到了保留下来的那一项。
+\end{itemize}
+令 \(g=\gcd(m,H-w_e)<m\)。余下 \(m\) 项先按归纳假设匹配模 \(g\) 的余数。再把它们的位置同时改为 \((p_i+z)\bmod m\)。模 \(m\) 的总变化是 \(z(H-w_e)\)，其所有可能值就是 \(g\) 的倍数类。故总能选 \(z\) 补齐目标余数。最后位置固定不动。\qedsym
+\subt{例如，在模 6 下如何补差}
+取七个权 \(0,0,1,1,2,2,4\)，目标为 \(5\bmod 6\)，无额外偏移。把其中一个 0 固定在位置 6。剩余六项的和是 10，\(\gcd(6,10)=2\)。按 \(0,1,1,2,2,4\) 顺序放置，位置和为 \(37\)，已匹配模 2 的余数。
+
+将每个位置加 1 再模 6，最后一项绕回 0 位。新位置和为 \(37+10-6\cdot4=23\)，正好是 \(5\bmod6\)。较小的模数决定能否补差，整圈移动完成余下的工作。
+\proofref{Xu.choose\_cut, Xu.Compatible.peel, Xu.rotate\_step, Xu.arrange\_long}
+
+
+\topic{4}{从余数到精确相等}{算术工具}
+\subt{除去公共因子}
+设 \(a=\min_i w_i,\ D=\gcd(m,w_1-a,\ldots,w_r-a)\)。将 \(w_i\) 写成 \(a+D z_i\)。所有排列都满足
+\[
+ \sum_i p_iw_i=\tr(r)a+D\sum_i p_i z_i .
+\]
+其中 \(m,r\ge1\)。只要 \(r>m/D\)，能取到的模 \(m\) 余数\boldt{恰好}是 \(\tr(r)a\bmod D\) 这一类。事实上，\(z_i\) 中有 0，且 \(\gcd(m/D,z_1,\ldots,z_r)=1\)。故对模数 \(m/D\)，引理 1 的条件对任意目标都成立。将目标减去常数部分再除以 \(D\) 即可。偏移 \(c\) 同样可以先从目标中减去。
+
+\subt{在空位中补零}
+若有 \(t\) 个权，允许选取 \([0,M]\) 中互异的位置，且 \(M\ge\max(t,m)\)，补零至 \(M+1\) 项。至少有一个零权，故能实现
+\[
+ \sum_j q_jw_j\equiv b\m m
+ \quad\Longleftrightarrow\quad \gcd(m,w_1,\ldots,w_t)\mid b .\tag{3}
+\]
+特别地，目标 0 总能实现。补入的零仅用于安排位置，排好后即可舍去。
+
+\subt{正反位置和}
+对于 \(t\) 个至少为 \(h\) 的权，和为 \(A\)，若位置 \(q_j\in[0,M]\) 互异，则正向和 \(Q=\sum q_jw_j\) 与反向和 \(Q^*=\sum(M-q_j)w_j=MA-Q\) 都至少为 \(h\tr(t)\)。这是因为将任意 \(t\) 个不同非负整数从小到大排列，第 \(i\) 个至少为 \(i-1\)。所以
+\[
+ h\tr(t)\le \min(Q,Q^*)\le \max(Q,Q^*)\le MA-h\tr(t).
+\]
+\begin{claim}
+\boldt{平移判据}\quad 当 \(A>0\) 时，若 \(Q\equiv N\m A\) 且
+\[
+ Q+LA\le N,\qquad N+MA\le Q+BA,
+\]
+则向右平移 \(\delta=(N-Q)/A\) 格，把所有位置送入 \([L,B]\)，同时使位置和等于 \(N\)。
+\end{claim}
+证明只需观察 \(\delta\) 是整数，且 \(L\le\delta\le B-M\)。以下各分支的工作，就是选择余数并给出两个方向的界。
+\proofref{Xu.Spacing.arrange, Xu.padded, Xu.mom\_cap, Xu.slide}
+
+\topic{5}{两侧都有叶子时如何缩小问题}{第一种情形}
+只保留正权。交换两侧的名字，使 \(X\) 侧正权数 \(s\) 不小于 \(Y\) 侧正权数 \(t\)。两侧都有空位，故 \(t\le s\le A=\sum y_j\)，且 \(B=\sum x_i\ge s\)。
+\begin{claim}
+\boldt{引理 2}\quad 给定上述两组正整数，在 \([0,A]\) 中为 \(x\) 选互异位置，在 \([1,B]\) 中为 \(y\) 选互异位置，可以使 \(P=Q\)。
+\end{claim}
+我们特意保留第二侧的 0 位。对 \(t\) 作归纳。若 \(t=0\)，则 \(A=0\)，从而 \(s=0\)。否则取最小的 \(y_j=v\)，记 \(A'=A-v\)。
+\subt{如何拼回被删去的一块}
+在第一侧选出非空子集 \(U\)，令 \(u=\sum_{i\in U}x_i\)。若它有互异局部位置 \(r_i\in[1,v]\) 满足
+\[
+ \sum_{i\in U}r_i x_i=vz,\qquad
+ t-1\le s-\abs U\le A',\tag{4}
+\]
+则 \(1\le z\le u\)。删去 \(U\) 和 \(y_j\)，归纳适用。原有第一侧位置不变，新添的 \(U\) 放在 \(A'+r_i\)。原有第二侧位置全加 \(u\)，新添的 \(y_j\) 放在 \(z\)。两个区间均无冲突，且两侧位置和都增加 \(A'u+vz\)。
+
+若 \(s\le A'+1\)，只取一个正权，局部位置给 \(v\)，此时 \(z=u\) 且 \(t-1\le s-1\le A'\)，便满足 (4)。以下设 \(s>A'+1\)，因 \(s\le A=A'+v\)，必有 \(v\ge2\)。
+\subt{一般区块的选择}
+若 \(t\ge2\)，则 \(A'\ge2(t-1)\ge t\)。当 \(s<A\) 时，选
+\[
+ k=s-A'+1,\qquad 3\le k\le\min(s,v).
+\]
+任取 \(k\) 个正权，用 (3) 在 \([0,v]\) 上做出模 \(v\) 为 0 的位置和。舍去可能占用位置 0 的一个正权，其余即为 \(U\)，位置和不变。此时 \(\abs U=k\) 或 \(k-1\)，故剩余项数为 \(A'-1\) 或 \(A'\)，刚好落在所需范围内。还剩两个不能直接如此选块的端点情形。
+\subt{例如，怎样拼回三个权}
+取五个 \(x_i=1\)，两个 \(y_j=3\)。此时 \(A=6,\ A'=3,\ k=3\)。给选出的三个正权局部位置 \(1,2,3\)，其和为 \(6=3\cdot2\)，所以 \(u=3,\ z=2\)。剩余两项放在 1、2，另一个 \(y\) 放在 1，两侧位置和都是 3。
+
+拼回后，第一侧占 \(1,2,4,5,6\)，第二侧占 \(2,4\)。两边都增加 \(3\cdot3+3\cdot2=15\)，所以新的位置和都是 18。
+\proofref{Xu.drop\_zero, Xu.join\_blocks, Xu.select\_block, Xu.balance\_two}
+
+\topic{6}{只剩一个正权或一个空位}{第一种情形的收尾}
+继承第 5 节的记号。现在有 \(s>A'+1\)，且 \(v\ge2\)。
+
+\subt{第二侧只剩一个正权}
+若 \(t=1\)，则 \(v=A\) 且 \(s\ge2\)。对第一侧用 (3)，得到 \([0,A]\) 中的位置，使 \(A\mid P\)。至少有一个正权在非零位置，故 \(0<P\le AB\)。唯一的第二侧正权放在 \(P/A\in[1,B]\) 即可。
+
+\subt{第一侧只有一个空位}
+以下设 \(t\ge2\) 且 \(s=A\)。此时 \(A\ge2t\)。记 \(g=\gcd(x_1,\ldots,x_s)\)。把第二侧的 \(t\) 个正权依任意顺序放在
+\[
+ g,\ 2g,\ \ldots,\ tg.
+\]
+令位置和为 \(Q_0\)，相对区间 \([0,tg]\) 的反向和为 \(Q_0^*=tgA-Q_0\)。因为 \(y_j\ge2\)，把各位置除以 \(g\) 后应用第 4 节可得
+\[
+ \max(Q_0,Q_0^*)\le g\bigl(tA-2\tr(t)\bigr)\le g\tr(A).\tag{5}
+\]
+第二个不等式可直接检验。写 \(A=2t+r,\ r\ge0\)，则
+\[
+ 2\bigl(\tr(A)-tA+2\tr(t)\bigr)=
+ 2t(t-2)+2tr+r(r-1)\ \ge0 .
+\]
+因 \(\gcd(A,g)\mid g\mid Q_0\)，由 (3) 可在第一侧的 \([0,A]\) 内取得 \(P\equiv Q_0\m A\)。第一侧有 \(A\) 个正权，各至少为 \(g\)，故
+\[
+ \min(P,AB-P)\ge g\tr(A)\ge\max(Q_0,Q_0^*).
+\]
+于是 \(Q_0\le P\)，且 \(P+tgA\le Q_0+BA\)。由平移判据，把第二侧整体右移 \((P-Q_0)/A\) 格就得到相等的位置和。它原本不占 0 位，右移后仍然如此。
+
+至此引理 2 的归纳完成。每侧再用叶子补满空位，由 (1) 便得目标和。\qedsym
+\subt{例如，为什么从公因数的倍数开始}
+取 \(x=(2,2,2,2)\)、\(y=(2,2)\)，此时 \(A=4,\ B=8,\ g=2\)。第二侧先用位置 \(2,4\)，得 \(Q_0=12\)。第一侧用位置 \(1,2,3,4\)，得 \(P=20\)。两者相差 \(2A\)，故第二侧整体右移两格到 \(4,6\)，位置和也变成 20。
+
+间隔 \(g\) 保证 \(Q_0\) 满足整除条件。平移所需的空间由 (5) 保证。
+\proofref{Xu.one\_second, Xu.tight\_bound, Xu.tight\_case, Xu.Rows.sparse}
+
+
+\topic{7}{第一侧所有顶点度数均为二}{第二种情形}
+现在至少一侧没有叶子。称这一侧为 \(X\)，于是所有 \(x_i\ge1\)。若 \(A=0\)，第二侧全是零权，第一侧只有位置 0，故 \(P=Q=0\)。以下设 \(A>0\)，\(Y\) 侧正权有 \(t\le A\) 个，和为 \(A\)。本节先处理 \(x_i=1\) 对所有 \(i\) 成立的情况。此时
+\[
+ B=A+1,\qquad P=\tr(A+1)\quad\text{与第一侧顺序无关。}
+\]
+\subt{先取得一个小的非负盈余}
+把 \(y\) 正权任意排到 \(0,\ldots,t-1\)，得到 \(Q_0\)。由第 4 节，\(Q_0\) 和 \((t-1)A-Q_0\) 都至多为
+\[
+ (t-1)A-\tr(t)=\tr(A)-\tr(A-t+1)\le\tr(A).
+\]
+所以 \(Q_0<P\) 且 \(Q_0+(A+1-t)A\ge P\)。取最小整数 \(r\) 使 \(Q_0+rA\ge P\)。则 \(1\le r\le A+1-t\)，右移 \(r\) 格后，盈余 \(g=Q-P\) 满足 \(0\le g<A\)，0 位和最末位仍空着。
+
+若 \(g\equiv2\pmod3\)，必有一个 \(y_j\) 不被 3 整除。否则 \(3\mid A\)，进而 \(3\mid P\) 且 \(3\mid Q\)，矛盾。从最后一个这样的正权开始，将它和其后的正权再右移一格。新增加的权之和不被 3 整除且不超过 \(A\)。现在总有
+\[
+                 0\le g<2A,\qquad g\bmod3\in\{0,1\}.
+\]
+\subt{一片叶子就能消去盈余}
+在 \(Y\) 的 0 位填入一片叶子 \(w\)，其唯一邻点为 \(i\in X\)。取 \(k=\lceil g/3\rceil\le A\)，把 \(w\) 左移越过最后 \(k\) 个 \(X\) 顶点。由 (2)，\(\ell=1,\ D_U=2k,\ D_W=1\)，边差和减少 \(3k-2J\)。
+
+\boldt{若 \(g=3k\)}，令 \(p_i=0\)。邻点未被跨过，\(J=0\)。即使 \(k=0\) 也成立。
+
+\boldt{若 \(g=3k-2\)}，此时 \(k>0\)，令 \(p_i=A+1-k\)，使邻点恰在所跨区块的最左端。交换后两者相邻，\(J=1\)。
+
+重排 \(X\) 不影响 \(P\)。两种情形都恰好扣除 \(g\)，完成这一分支。\qedsym
+\subt{回到第 1 页的树}
+这里 \(A=2,\ B=3,\ P=3\)，第二侧唯一的正权为 2。将它放在位置 2 后，\(Q=4\)，盈余为 \(1=3\cdot1-2\)。把第一片叶子的邻点放在第一侧的最后，接着让两点交换。以图中的顶点标号来标识各点，交换前后的顺序分别为
+\[
+ (1,2,4\,|\,3,5,6,7)\quad\longrightarrow\quad (1,2,3,4,5,6,7).
+\]
+两点之间的边在交换前后长度都是 1，其余受影响的边只缩短了 1。于是总和从 22 降为 21。
+\proofref{Xu.shift\_to\_small\_surplus, Xu.shift\_suffix, Xu.uniform\_positions, Xu.Rows.exchange\_one}
+
+\topic{8}{同余相容时将两个位置和对齐}{第三种情形}
+继续设 \(A>0\)，第一侧没有叶子，且至少有一个 \(x_i>1\)。所有 \(x_i\) 都是正整数。设
+\[
+ a=\min_i x_i,\qquad D=\gcd(A,x_1-a,\ldots,x_{A+1}-a),\qquad
+ H=\gcd(D,y_1,\ldots,y_t).
+\]
+本节考虑 \(H\mid \tr(A+1)a\)。把第二侧的 \(t\) 个正权放在 \([0,M]\) 内，其中 \(M=\max(t,D)\)。由 (3) 可使
+\[
+                Q_0\equiv \tr(A+1)a\pmod D. \tag{6}
+\]
+要把第二侧平移到 \(Q=P\)，在模 \(A\) 下对齐还不够。我们要使
+\[
+ P\equiv Q_0\m A,\quad P\ge Q_0,\quad P^*=AB-P\ge Q_0^*=MA-Q_0 .\tag{7}
+\]
+
+\subt{若 \(D<A\)}
+第一侧有 \(A+1\) 项，大于 \(A/D\)。由除去公共因子后的引理和 (6)，能取得 (7) 中的同余。每个 \(x_i\ge1\)，故
+\[
+ \min(P,P^*)\ge \tr(A+1).
+\]
+在另一侧，\(\max(Q_0,Q_0^*)\le MA-\tr(t)\)。若 \(M=t\)，用
+\(tA-\tr(t)=\tr(A+1)-\tr(A-t+1)\)。若 \(M=D\)，用 \(2D\le A\)。两种情况均得所需上界 \(\tr(A+1)\)。
+
+\subt{若 \(D=A\)}
+此时 \(M=A\)，且 (7) 中的同余对任意第一侧排列都成立。第二侧正反位置和至多为 \(A^2\)。若 \(a\ge2\)，第一侧正反位置和均至少为 \(2\tr(A+1)\ge A^2\)。
+
+若 \(a=1\)，则某个 \(x_i\ge A+1\)。把它放在 \(\lfloor A/2\rfloor\)，其余随意。正反两个方向都至少有
+\[
+ \tr(A+1)+A\lfloor A/2\rfloor\ \ge A^2 .
+\]
+这样 (7) 全部满足。以 \(L=0\)、\(N=P\) 应用平移判据，补齐零权，再由 (1) 得到目标。\qedsym
+\subt{两次对齐的实例}
+取 \(x=(1,1,1,1,1,1,3)\)，第二侧正权为 \(1,5\)。此时 \(A=6,\ B=9,\ D=2,\ H=1\)。由 (6) 要求 \(Q_0\) 为奇数。将第二侧正权放在 0 和 1，便有 \(Q_0=5\)。
+
+第一侧把权 3 放在位置 1，其余随意，得到 \(P=21+2=23\)。这次 \(P-Q_0=18\) 是 6 的倍数。将第二侧正权平移三格，位置变成 3 和 4，果然 \(Q=3+5\cdot4=23\)。
+\proofref{Xu.room\_middle, Xu.room\_max\_spacing, Xu.congruent\_case, Xu.Rows.by\_equal}
+
+\topic{9a}{相容性失败时的奇偶修正}{第四种情形}
+沿用第 8 节假设，但现在 \(H\nmid \tr(A+1)a\)。因 \(H\mid A\)，从
+\[
+ \tr(A+1)a=H\cdot\frac{(A/H)(A+1)a}{2}
+\]
+可知 \(A/H,\ A+1,\ a\) 全为奇数，因而 \(A,H\) 为偶数。由 \(H\mid D\)，所有 \(x_i\) 都是奇数，所有 \(y_j\) 都是偶数。因此 \(A\ge2,\ 2t\le A\)。在任何整块排列下，\(H\mid Q\) 而 \(P\equiv\tr(A+1)a\not\equiv0\m H\)，直接配平确实无解。
+
+\subt{先指定谁穿过分界线}
+选最小权顶点 \(i\)，记 \(u=x_i=a\)，固定 \(p_i=A\)。余下 \(A\) 个第一侧权的最小值为 \(b\)，写
+\[
+ D'=\gcd\bigl(A,\ (x_j-b)_{j\in X\setminus\{i\}}\bigr)=2L,
+ \qquad A=2Lr .
+\]
+去掉一项后，余项的差仍被 \(H\) 整除，故 \(H\mid D'\)。于是 \(L\ge1\) 为整数，而 \(r=A/D'\) 整除奇数 \(A/H\)，也是奇数。第二侧有 \(B+1-t\) 片叶子，\(i\) 最多与其中 \(u+1\) 片相邻。所以与 \(i\) 不相邻的叶子至少有
+\[
+ B-t-u\ \ge Au-t\ \ge A/2\ \ge L.
+\]
+计划把其中 \(L\) 片放在第二侧最前面，交换它们和 \(i\)。此时 (2) 的 \(k=1,\ \ell=L,\ J=0\)，总和恰好减少 \(C=L(u+2)\)。所以所需的目标改成
+\[
+ Q=P+C,\qquad q_j\ge L\quad(y_j>0). \tag{8}
+\]
+\subt{让补偿后的余数可达}
+置 \(M=\max(t,L)\)。把 \(y_j/2\) 作为权，应用 (3) 在 \([0,M]\) 里实现模 \(L\) 的 0。恢复原权，得到 \(Q_0\equiv0\pmod{2L}\)。另一方面
+\[
+ C+\tr(A)b=L\bigl(u+2+r(A-1)b\bigr)\equiv0\pmod{2L},
+\]
+因为括号中是两个奇数的和。最后位置的贡献 \(Au\) 模 \(A\) 消失。第一侧剩余 \(A\) 项多于 \(A/(2L)\)，故第 4 节的缩放结论给出 \(P+C\equiv Q_0\m A\)。若 \(2L=A\)，剩余项可任意排列。此时 \(Q_0\equiv0\m A\) 且 \(P+C\) 也已自动满足同一个同余式。
+\proofref{Xu.obstruction, Xu.even\_block, Xu.compensate, Xu.offset\_order}
+
+\topic{9b}{证明平移不会越界}{第四种情形的收尾}
+记 \(R=AB-P,\ Q_0^*=MA-Q_0\)。对 (8) 用平移判据，只需证明
+\[
+ Q_0\le P+C-LA,\qquad Q_0^*\le R-C .\tag{9}
+\]
+这里 \(R\) 是第一侧的反向位置和，\(\min(P,R)\ge u\tr(A+1)\)。
+\subt{若 \(2L<A\)}
+由于 \(r=A/(2L)\) 为奇数，此时 \(r\ge3\)，所以 \(6L\le A\)。由 \(y_j\ge2\) 有
+\[
+ \max(Q_0,Q_0^*)\le MA-t(t-1)\le\frac{A^2+2A}{4}.
+\]
+当 \(M=L\) 时用 \(LA\le A^2/6\)。当 \(M=t\) 时写 \(A=2t+z\)，上界减去 \(tA-t(t-1)\) 为 \(z(z+2)/4\)。再看第一侧，
+\begin{align*}
+ P+C-LA &\ge A(A+1)/2-A^2/6\ \ge (A^2+2A)/4,\\
+ R-C &\ge uA(A+1)/2-A(u+2)/6\\
+     &=uA^2/2+(u-1)A/3\ \ge A^2/2\ \ge (A^2+2A)/4.
+\end{align*}
+\subt{若 \(2L=A\)}
+此时 \(M=A/2\)，故第二侧两向位置和均至多为 \(A^2/2\)。为得 (9)，只须安排
+\[
+                P\ge A^2,\qquad 2R\ge A^2+A(u+2). \tag{10}
+\]
+若 \(u\ge2\)，直接用两向下界 \(uA(A+1)/2\) 即可，第二个比较只需 \((u-1)A\ge2\)。
+
+若 \(u=1\) 且其余权全至少为 3，因 \(i\) 在最后，有 \(P\ge3\tr(A+1)-2A\)，\(R\ge3\tr(A+1)\)。所以 \(P-A^2\ge A(A-1)/2\)，而 \(2R-A^2-3A\ge 2A^2\)。
+
+最后，若 \(u=1\) 且余项中仍有一个 1，因本节假设，余项中又有一项大于 1。由于余项模 \(A\) 全同，后者至少为 \(A+1\)。将它放在位置 \(A/2\)，两向位置和均至少为 \(\tr(A+1)+A^2/2\)。由 \(A\ge2\) 再得 (10)。
+
+现在将第二侧正权整体平移 \((P+C-Q_0)/A\) 格，前 \(L\) 位填入选定的非邻接叶子。交换后扣除 \(C\)，边差和为 \(\tr(n)\)。所有情形至此覆盖，定理得证。\qedsym
+\proofref{Xu.small\_margins, Xu.large\_margins, Xu.offset\_case, Xu.Rows.exchange\_many}
+
+\topic{10}{为什么要固定邻点的位置}{构造中的反例与修正}
+\subt{七个顶点，分开排列永远达不到 21}
+第 1 页的树来自把三叶星的每条边细分一次。两侧权分别为 \((1,1,1)\) 和 \((2,0,0,0)\)。按第 2 节整块排列，\(P=3\)，而 \(Q\) 一定是偶数，故不能相等。把整个序列倒转不会改变边长，交换两种颜色的先后也无济于事。逐个检查 \(2\cdot3!\cdot4!=288\) 个这样的排列，所得总和只有 \(18,20,22,24\)。
+
+\subt{十三个顶点，跨过邻点还不够}
+取 \(X\) 侧六个权均为 1，\(Y\) 侧正权为 3、2，另有五片叶子。于是 \(A=5,\ P=15\)。按第 7 节，先有 \(Q_0=2\)，右移三格使 \(Q=17\)。盈余为 2，再将权 2 从位置 4 移到 5，得 \(Q=19\)。现在总和为 \(78+4=82\)，要让首片叶子向左跨过两点。
+\begin{center}
+\includegraphics[width=.94\linewidth]{contact.pdf}
+\end{center}
+图中仅画出分界附近的五个点，上排是交换前，下排是交换后。深色点 \(v\) 表示叶子 \(y\) 的邻点。左图把邻点放在所跨区块的最左端，右图把它放在最右端。
+\[
+ \begin{array}{lll}
+ \text{左图}& J=1, &82-3\cdot 2+2\cdot1=\boldsymbol{78},\\
+ \text{右图}& J=2, &82-3\cdot 2+2\cdot2=80 .
+ \end{array}
+\]
+早期构造只要求邻点属于所跨区块，右图就会出错。修正后，依顶点编号 \(0,\ldots,12\) 的顺序，一组答案是
+\[
+ (6,1,2,3,4,7,10,12,5,8,9,11,13).
+\]
+把标号 6 和 7 互换，就会得到右图的错误值。
+
+\subt{九个顶点，最小的偶数参数}
+取 \(x=(3,1,1)\)，第二侧仅有一个正权 2。此时 \(A=2,\ H=2,\ L=1\)。第一侧位置取 \((1,0,2)\)，第二侧正权放在 4，所以 \(P=5,\ Q=8\)。让一片不与末点相邻的叶子跨过末点，恰好使总和从 39 降到 \(36=\binom92\)。
+\note{三棵树的边表和完整标号在 \code{examples/}。可用 \code{python3 checks/illustrations.py} 复算。}
+
+\topic{11}{形式化陈述与信任范围}{核验记录}
+\subt{原题量词在 Lean 中如何表达}
+\code{formal/Xu.lean} 中的 \code{Xu.sum\_existence} 对任意有限类型 \(V\) 上的简单图 \(G\) 量化，唯一的图论前提是 \code{G.IsTree}。无界的 \(n\) 取顶点总数。结论中，\code{Set.BijOn} 保证从全体顶点到闭区间 \([1,n]\) 的双射。\code{G.edgeFinset} 只枚举一次无向边，\code{Nat.dist} 取两个自然数截断减法之和，正好是绝对差。
+
+为核对陈述，\code{Literal.question} 在 \(G\) 是树的前提下直接给出如下结论。
+\[
+ \exists\,\sigma:V\simeq\{j\in\mathbb N:1\le j\le |V|\},\qquad
+ \sum_{\{u,v\}\in E(G)}\abs{(\sigma(u):\mathbb Z)-(\sigma(v):\mathbb Z)}
+ =\frac{|V|(|V|-1)}2 .
+\]
+它的类型不使用项目自定义符号，两份陈述复用同一数学证明。自然数除法的整除性由 \code{Xu.tri\_twice} 和 \code{Xu.tri\_eq} 核对。
+
+\subt{Lean 内核回放}
+采用 Lean 4.28.0 和 Mathlib v4.28.0。对 16 个证明文件中 157 个显式命名的声明逐一执行 \code{\#print axioms}，两个最终定理的依赖均恰为
+\begin{claim}
+\centering\code{propext}\qquad\code{Classical.choice}\qquad\code{Quot.sound}
+\end{claim}
+脚本检查了源码中的占位符、额外公理和编译器信任入口。没有 \code{sorry}、\code{admit} 或 \code{native\_decide}。普通 \code{decide} 形成可由内核检查的证明。没有依赖 \code{Lean.trustCompiler}。按模块回放后，又以 \code{leanchecker --fresh -v Literal} 从空环境回放项目与导入项的安全、全定义声明。两次均通过。回放器本身跳过 \code{unsafe} 和 \code{partial} 声明，项目证明中没有使用这两种声明。
+
+\subt{外部检查器与反向测试}
+\code{lean4export} 导出两条定理的传递依赖。压缩包内保留完整导出文件。独立实现的 Rust 检查器 Nanoda 在只允许以上三条公理时输出
+\begin{claim}
+\centering\code{Checked 10055 declarations with no errors}
+\end{claim}
+另在临时副本中把第二条定理的证明替换成命题本身，检查器报告类型错误。再从白名单中移除选择公理，原始证明也被拒绝。外部检查仍依赖导出数据、检查器实现和允许的逻辑基础。读者可将它打印的陈述与原文、Lean 日志逐项比对。
+\note{详见 \code{logs/lean.log} 和 \code{logs/external.log}。导出文件的 938,993 行包含名称和表达式等数据，行数与声明数是两个不同指标。}
+
+\topic{12}{构造、独立验算与覆盖范围}{可复现实验}
+\subt{三条命令复现一个例子}
+在解压目录内执行以下命令。示例只用 Python 标准库。顶点编号从 0 开始，输出的 \code{labels} 则是从 1 到 \(n\) 的排列。
+\begin{claim}
+{\fontsize{9.9}{14}\selectfont\ttfamily
+python3 experiments/construct.py < examples/thirteen.json > demo.json\\
+python3 experiments/verify.py < demo.json\\
+python3 checks/illustrations.py}
+\end{claim}
+第二条命令的实际输出为 \code{PASS n=13 edges=12 S\_direct=S\_cuts=78}。独立验证器不读取构造的分支记录。它以并查集检查树结构，再检查双射，逐边求和。另一遍在每条边的较小、较大标号处分别加一、减一，求前缀和得到每道切口的跨边数。每条长度为 \(d\) 的边恰好穿过 \(d\) 道切口，两次计算应一致。
+
+\subt{完整运行的计数}
+{\small
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+\boldt{检验对象}&\multicolumn{1}{l}{\boldt{范围与计数单位}}&\boldt{通过数}\\
+\midrule
+无标号树 & \(1\le n\le20\)，每个同构类一次 & 1,346,024\\
+二分部权向量 & \(2\le n\le32\)，每对整数分拆各造一棵树 & 835,242\\
+模排列 & \(1\le m\le10\)，长 \(m+1\) 的剩余类多重集与相容目标 & 2,174,501\\
+随机模排列 & 模数至 200，含带公共因子的权 & 5,000\\
+随机树 & Prüfer 序列生成，其中约三分之一逐边细分 & 10,000\\
+大树 & 路、星、随机树各一棵，各含 10,000 个点 & 3\\
+错误证书 & 重标、越界、环、错误边差和等，均成功拒绝 & 11\\
+\bottomrule
+\end{tabularx}}
+\note{二分部按点数较少的一侧在前，等大时保留两种次序。各行有交叠。随机种子为 20261227。}
+\subt{如何检查枚举没有漏掉树形}
+NetworkX 3.5 提供输入树。逐层剥叶找到中心，递归地将各子树的括号码排序。若有两个中心，使用切断中心边后的无序编码对。每阶检查编码无重复。再按有根树是根与无序子树多重集的分解，令 \(R(z)=\sum r_nz^n\)，由下式独立计算有根和无根树数。
+\[
+ R(z)=z\prod_{m\ge1}(1-z^m)^{-r_m},\qquad
+ U(z)=R(z)-\frac{R(z)^2-R(z^2)}2 .
+\]
+第二式来自树的解离定理。逐阶数目均一致，其中 20 个顶点有 823,065 棵。上述有限试验用于检查程序。任意规模的存在性来自第 2 至 9 节及其形式化证明。
+\note{完整命令见压缩包中的说明。原始计数在 \code{logs/tests-full.log}，分支样例在 \code{logs/examples-full.json}。}
+
+\topic{13}{原题、相关工作与选题记录}{文献与范围}
+\subt{直接出处}
+\boldt{[1] Meiping Xu，2026。}
+\src{https://www.mdpi.com/2227-7390/14/23/4367}{Bounds for Maximum Edge-Sums of Trees Under Vertex Labelings and Graceful Labelings}，\textit{Mathematics} 14(23)，4367，\src{https://doi.org/10.3390/math14234367}{doi:10.3390/math14234367}。第 7 节第 14 页的题名为 \textit{Open Problem (Sum-existence intermediate proposition)}。原文的 \(S(T)\) 对所有标号取最大值，本题的 \(S(\sigma)\) 指某一个标号的实际值。
+
+\boldt{[2] Ferrer-i-Cancho、Gómez-Rodríguez 与 Esteban。}
+\src{https://arxiv.org/pdf/2006.14069v2}{The variation of the sum of edge lengths in linear arrangements of trees}，预印本附录 C 定理 6。相关\src{https://doi.org/10.1088/1742-5468/abd4d7}{期刊版本}以 \textit{Bounds of the sum of edge lengths in linear arrangements of trees} 为题。最大值下界无法单独保证特定整数可取。
+
+\boldt{[3] Grynkiewicz、Philipp 与 Ponomarenko。}
+\src{https://arxiv.org/abs/1102.5351v2}{Arithmetic-progression-weighted subsequence sums}，定理 1.1 的长序列结论，\src{https://doi.org/10.1007/s11856-012-0119-8}{期刊版}。第 3 节的充分性可从该结果及缩放得到。本文另给出循环群上的删项证明，未将这个已知的加权排列结论列作新定理。
+
+\boldt{[4] 枚举和形式化工具。}
+无根树枚举可与 \src{https://oeis.org/A000055}{OEIS A000055} 对照。形式化使用
+\src{https://github.com/leanprover/lean4/tree/v4.28.0}{Lean}、\src{https://github.com/leanprover-community/mathlib4/tree/v4.28.0}{Mathlib}、\src{https://github.com/leanprover/lean4export}{lean4export} 和 \src{https://github.com/ammkrn/nanoda_lib}{Nanoda}。源码包给出具体版本、复核命令和运行输出。
+
+\subt{另外三项为何不选}
+\boldt{Wang 与 Tian。} \src{https://arxiv.org/abs/2606.28198}{生成树打包的极值图猜想 1} 已有\src{https://himbodhisattva.com/blog/wang-tian-tree-packing-conjecture/}{公开的 AI 辅助解答}。
+
+\boldt{Lundström 与 Saud Maia Leite。} 讨论冠偏序的序多面体一文的早期猜想 3.7，作者在\src{https://arxiv.org/abs/2504.05123v4}{第 4 版说明}中报告已解决，另有\src{https://github.com/the-omega-institute/trureturing/issues/8670}{形式化项目记录}。
+
+\boldt{Kang、Lee 与 Lim。} \src{https://arxiv.org/abs/2508.04396v4}{第 4 版第 25 页猜想 1} 的范围是无穿孔圆盘。找到同范围的\src{https://research.luminaryoddities.org/LO-2026-0316/v/1}{公开解答主张}，故排除。筛选时没有逐项验证这些第三方证明。
+
+\begin{claim}
+\boldt{查重边界}\quad 截至 2026 年 12 月 27 日，按题名、DOI、原题短语、等价表述检索文献、AI 研究页面与形式化仓库，未找到本题的完整公开解答。检索可能遗漏未收录或异名结果。本文是可校验的研究稿，未经过同行评议。
+\end{claim}
+\note{详细检索路径、相关工作的适用范围和原文校验值见 \code{notes/literature.md}。}
+\label{lastpage}
+\end{document}

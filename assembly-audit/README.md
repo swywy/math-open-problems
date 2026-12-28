@@ -1,0 +1,8 @@
+# Repository assembly checks (2026-12-28)
+
+The original archives for problems 02–05 passed ZIP CRC checks and their included SHA-256 manifests (74, 32, 51, 26 entries respectively). Project 01's new exact recurrence certificate was rerun and its verification.log matched byte-for-byte. The offline smoke test for 02 and the exact modular-certificate verifier for 05 were rerun successfully; their output is retained here. These checks are not substitutes for the original formal proof-checking logs, and this assembly run did not repeat the Lean or Nanoda kernel verification.
+
+On 2026-12-28, the original Problem 01 ZIP was recovered with the exact original SHA-256 `77f5ba617de09903b0618d3dea2d569b2d7b91e88711a8df09733545941f2cd3`. All 67 manifest items and the archive CRC passed. The PDF within the original archive also matched the reported original SHA-256. The complete scholarly English translation is included.
+
+
+The final Problem 05 package supersedes the initial binary-only source snapshot while retaining the original explicit binary theorem and certificate. The final ZIP passed CRC and all 66 manifest SHA-256 checks. Its SHA-256 is `be4922f26daa8659cecb617a9c53e42ff5308a17ef58b64eb6c8a50550e6d6bc`. The exact final source, English manuscript and LaTeX, original independent checker and Lean kernel logs, and reproduction guide are included without alteration. The translated binary manuscript is a separate supplemental file. The assembler compared the fully expanded theorem in Growth.lean with the mathematical statement; the supplied logs record 382 safe declarations replayed and 11,572 checked by Nanoda. These are original recorded checks, not newly executed Lean runs by the archive assembler.

@@ -1,0 +1,21 @@
+width=5 period=5 claimed_start=16 vector_base=19
+PASS D[24]=D[19]+1 coordinates=1024 finite=82 infinite=942 DFS_calls=20680 leaves=11077
+PASS sharp_bound=4 min_n=16
+width=7 period=7 claimed_start=11 vector_base=25
+PASS D[32]=D[25]+1 coordinates=16384 finite=568 infinite=15816 DFS_calls=453629 leaves=237235
+PASS sharp_bound=4 min_n=11
+width=9 period=17 claimed_start=28 vector_base=34
+PASS D[51]=D[34]+1 coordinates=262144 finite=3880 infinite=258264 DFS_calls=11656275 leaves=6030937
+PASS sharp_bound=6 min_n=2
+width=11 period=35 claimed_start=23 vector_base=52
+PASS D[87]=D[52]+1 coordinates=4194304 finite=26405 infinite=4167899 DFS_calls=316152039 leaves=162808008
+PASS sharp_bound=7 min_n=2
+width=5 period=5 scalar_start=16 vector_base=19
+PASS T_count_increment=6 finite=82 infinite=942 cell_transitions=15346 bound=4
+width=7 period=7 scalar_start=11 vector_base=25
+PASS T_count_increment=12 finite=568 infinite=15816 cell_transitions=204269 bound=4
+width=9 period=17 scalar_start=28 vector_base=34
+PASS T_count_increment=38 finite=3880 infinite=258264 cell_transitions=2940638 bound=6
+width=11 period=35 scalar_start=23 vector_base=52
+PASS T_count_increment=96 finite=26405 infinite=4167899 cell_transitions=42602836 bound=7
+PASS both scanners agree on all 198 rows.

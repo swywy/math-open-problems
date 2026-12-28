@@ -1,0 +1,35 @@
+@[reducible] def Grid.Coordinates.Selection : Type :=
+Nat → Nat → Bool
+def Grid.Coordinates.inside : Nat → Nat → Grid.Coordinates.Selection → Prop :=
+fun m n S => ∀ (i j : Nat), S i j = true → i < m ∧ j < n
+def Grid.Coordinates.covered : Grid.Coordinates.Selection → Nat → Nat → Prop :=
+fun S i j => ∃ x y, S x y = true ∧ x - i + (i - x) + (y - j) + (j - y) ≤ 1
+def Grid.Coordinates.dominating : Nat → Nat → Grid.Coordinates.Selection → Prop :=
+fun m n S => Grid.Coordinates.inside m n S ∧ ∀ (i j : Nat), i < m → j < n → Grid.Coordinates.covered S i j
+def Grid.Coordinates.vertices : Nat → Nat → List (Nat × Nat) :=
+fun m n => List.flatMap (fun j => List.map (fun i => (i, j)) (List.range m)) (List.range n)
+def Grid.Coordinates.card : Nat → Nat → Grid.Coordinates.Selection → Nat :=
+fun m n S => List.countP (fun a => S a.fst a.snd) (Grid.Coordinates.vertices m n)
+def Grid.Coordinates.Result : Nat → Nat → Nat → Nat → Prop :=
+fun m n g z =>
+  (∀ (S : Grid.Coordinates.Selection), Grid.Coordinates.dominating m n S → g ≤ Grid.Coordinates.card m n S) ∧
+    0 < z ∧
+      ∃ a,
+        a.Nodup ∧
+          a.length = z ∧
+            ∀ (S : Grid.Coordinates.Selection),
+              S ∈ a ↔ Grid.Coordinates.dominating m n S ∧ Grid.Coordinates.card m n S = g
+Grid.Coordinates.conjecture1 (k : Nat) (hk : 1 ≤ k) :
+  Grid.Coordinates.Result 5 (5 * k + 1) (6 * k + 2) (if k = 1 then 13 else 8) ∧
+    Grid.Coordinates.Result 6 (7 * k + 1) (10 * k + 2) 2 ∧ Grid.Coordinates.Result 7 (3 * k + 1) (5 * k + 2) 2
+Grid.classification5 (j : Nat) (w : Grid.Word 5) :
+  w ∈ Grid.words5 j ↔ List.length w = 5 * (j + 1) + 1 ∧ Grid.dominates w ∧ Grid.weight w = 6 * (j + 1) + 2
+Grid.classification6 (j : Nat) (w : Grid.Word 6) :
+  w ∈ Grid.words2 Grid.rule6 j ↔ List.length w = 7 * (j + 1) + 1 ∧ Grid.dominates w ∧ Grid.weight w = 10 * (j + 1) + 2
+Grid.classification7 (j : Nat) (w : Grid.Word 7) :
+  w ∈ Grid.words2 Grid.rule7 j ↔ List.length w = 3 * (j + 1) + 1 ∧ Grid.dominates w ∧ Grid.weight w = 5 * (j + 1) + 2
+'Grid.Coordinates.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification7' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,51 @@
+Bytes 37095365 SHA256 53915e37f504f7c2e213ce764ad5746fc59c91b2358fa80851f3491f13c2bf89
+theorem Staircase.conjecture_6_1 :
+  And
+    (forall (h k l : Nat),
+    LE.le (HAdd.hAdd h (OfNat.ofNat 2)) k → LE.le (HAdd.hAdd h (OfNat.ofNat 2)) l → Nonempty
+      (SimpleGraph.Iso (Staircase.H (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) h))
+        (Staircase.H (HAdd.hAdd (HPow.hPow l (OfNat.ofNat 2)) h))))
+    (And
+      (forall (h k l : Nat),
+      LE.le (HAdd.hAdd h (OfNat.ofNat 1)) k → LE.le (HAdd.hAdd h (OfNat.ofNat 1)) l → Nonempty
+        (SimpleGraph.Iso (Staircase.H (HAdd.hAdd (HMul.hMul k (HAdd.hAdd k (OfNat.ofNat 1))) h))
+          (Staircase.H (HAdd.hAdd (HMul.hMul l (HAdd.hAdd l (OfNat.ofNat 1))) h))))
+      (And
+        (forall (h : Nat),
+        Eq
+          (HSub.hSub
+            (Staircase.edges
+              (HAdd.hAdd (HPow.hPow (HAdd.hAdd h (OfNat.ofNat 1)) (OfNat.ofNat 2)) h))
+            (Staircase.edges
+              (HAdd.hAdd (HPow.hPow (HAdd.hAdd h (OfNat.ofNat 2)) (OfNat.ofNat 2)) h)))
+          (HAdd.hAdd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HPow.hPow h (OfNat.ofNat 2))) h)
+            (OfNat.ofNat 1)))
+        (forall (h : Nat),
+        LE.le (OfNat.ofNat 1) h → Eq
+          (HSub.hSub (Staircase.edges (HAdd.hAdd (HMul.hMul h (HAdd.hAdd h (OfNat.ofNat 1))) h))
+            (Staircase.edges
+              (HAdd.hAdd (HMul.hMul (HAdd.hAdd h (OfNat.ofNat 1)) (HAdd.hAdd h (OfNat.ofNat 2)))
+                h)))
+          (HAdd.hAdd
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 4) (HPow.hPow h (OfNat.ofNat 2)))
+              (HMul.hMul (OfNat.ofNat 2) h)) (OfNat.ofNat 2))))) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 8739 declarations with no errors
+
+Negative control 1: changed final proof to its type, rejected with 101
+thread 'thread_0' panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Negative control 2: removed Classical.choice, rejected with 1
+Error: export file declares unpermitted axiom "Classical.choice"
+
+run with `-h` or `--help` for help
+PASS positive test and both negative controls

@@ -1,0 +1,25 @@
+columns w 5 period 5 threshold 16 bound 4 first equality 19
+e for n=1,...,k-1: 5 2 3 4 4 1 2 3 4 0 1 2 3 4 4
+e by n mod p from k: 0 1 2 3 4
+columns w 7 period 7 threshold 11 bound 4 first equality 11
+e for n=1,...,k-1: 7 2 5 4 3 2 4 3 2 5
+e by n mod p from k: 0 3 2 1 4 3 2
+columns w 9 period 17 threshold 28 bound 6 first equality 14
+e for n=1,...,k-1: 9 2 3 4 5 2 3 4 5 2 3 4 5 6 3 4 4 1 6 3 4 5 6 3 4 5 6
+e by n mod p from k: 4 5 2 3 4 5 2 3 4 5 2 3 4 5 6 3 4
+columns w 11 period 35 threshold 23 bound 7 first equality 29
+e for n=1,...,k-1: 11 2 5 4 3 2 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 2
+e by n mod p from k: 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 7 6 5 4 7 6
+cells w 5 period 5 threshold 16 bound 4 first equality 19
+e for n=1,...,k-1: 5 2 3 4 4 1 2 3 4 0 1 2 3 4 4
+e by n mod p from k: 0 1 2 3 4
+cells w 7 period 7 threshold 11 bound 4 first equality 11
+e for n=1,...,k-1: 7 2 5 4 3 2 4 3 2 5
+e by n mod p from k: 0 3 2 1 4 3 2
+cells w 9 period 17 threshold 28 bound 6 first equality 14
+e for n=1,...,k-1: 9 2 3 4 5 2 3 4 5 2 3 4 5 6 3 4 4 1 6 3 4 5 6 3 4 5 6
+e by n mod p from k: 4 5 2 3 4 5 2 3 4 5 2 3 4 5 6 3 4
+cells w 11 period 35 threshold 23 bound 7 first equality 29
+e for n=1,...,k-1: 11 2 5 4 3 2 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 2
+e by n mod p from k: 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 3 6 5 4 7 6 5 4 7 6
+PASS compact formula, periods, least starts and best constants

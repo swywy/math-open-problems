@@ -1,0 +1,564 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.92]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=27mm,headheight=14pt,headsep=10mm]{geometry}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{102D44}
+\definecolor{accent}{HTML}{0B645F}
+\definecolor{muted}{HTML}{475A67}
+\usepackage[unicode=true,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={Unbounded excess valuations in a central binomial gcd},
+ pdfsubject={A solution to the final question in Section 5 of arXiv:2612.11603v1}]{hyperref}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.13}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Unbounded excess valuations in a central binomial gcd}
+\fancyhead[R]{\small\sffamily\color{accent}Research note}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}28 December 2026\quad$\cdot$\quad Draft for review}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{ink}}{\thesubsection}{.55em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\val}{\nu}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\shorttitle}[1]{\noindent{\color{accent}\bfseries #1.}\enspace}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent{\sffamily\bfseries\small\color{accent}NUMBER THEORY\hspace{.7em}/\hspace{.7em}RESEARCH NOTE}
+\par\vspace{4pt}
+\noindent{\sffamily\bfseries\color{ink}\fontsize{24}{28}\selectfont
+Unbounded excess valuations\\in a central binomial gcd\par}
+\vspace{8pt}
+\noindent{\color{muted}On the final question in Section 5 of Chung's preprint \cite{Chung}}
+\par\vspace{12pt}
+\begingroup\small\noindent
+\textbf{Abstract.}
+For every prime $q$ and every positive integer $T$, we construct
+arbitrarily large even integers $n$ with $q\parallel n$ for which
+$\val_q\binom nk\ge T+2$ for every $1<k<n-1$ coprime to $n$.
+This disproves the proposed bound of two for the excess valuation in
+Chung's central band, even after excluding all $2^r+2$.
+The construction combines a carry argument with a uniform additive
+covering result for different multiplicative cosets in a prime field.
+We give a self-contained proof and a Lean formalization.
+\par\endgroup
+\section{The question and the result}\label{sec:start}
+For $n\ge 2$, let $P=P(n)=p^e$ be the largest prime power at most $n$,
+where $p=p(n)$ is prime and $e\ge1$. Put $b=n-P$ and define
+\[
+ \ind(n)=\{k\in\ZZ:b<k<P,\ \gcd(n,k)=1\},\qquad
+ G(n)=\gcd\left\{\binom nk:k\in\ind(n)\right\}.
+\]
+Thus $G(n)$ is $\gcd B_1(n)$ in \cite[pp.~2--3]{Chung}. When
+$\ind(n)\ne\varnothing$ and $q$ is a prime divisor of $n$, write
+\[
+ \delta_q(n)=\val_q(G(n))-\val_q(np),
+\]
+as in \cite[Theorem~4.3]{Chung}. Here $\val_q(m)$ is the exponent of $q$ in
+the positive integer $m$. The last question on page~11 of \cite{Chung}
+asks whether $\delta_q(n)\le 2$ for every even $n$ that is not a prime power and satisfies
+$G(n)\ne np$ and every prime $q$. We give a negative answer.
+\begin{theorem}\label{th:main}
+For each prime $q$, each integer $T\ge1$ and each integer $B\ge0$, there is an
+even integer $n>\max\{B,q\}$ such that $q\parallel n$, $n$ is not a prime
+power, $n\ne 2^r+2$ for all integers $r\ge0$, and
+\begin{equation}\label{eq:strong}
+  \val_q\binom nk\ge T+2 \quad
+  \text{whenever }1<k<n-1\text{ and }\gcd(n,k)=1.
+\end{equation}
+Moreover, $\ind(n)\ne\varnothing$, $G(n)>0$, $G(n)\ne np$ and
+$\delta_q(n)\ge T$.
+\end{theorem}
+The integer $n$ may depend on all three parameters. In particular, the
+construction fixes one prime $q$ at a time. The result gives no classification of the even
+exceptions. The endpoints $k=1,n-1$ both give the binomial coefficient $n$,
+whose $q$-adic valuation is one.
+
+Section~\ref{sec:width} verifies the minimum defining $b(n)$ and proves $np\mid G(n)$ on these rows.
+
+
+\newpage
+\section{From few carries to finitely many indices}\label{sec:carry}
+Fix $q,T$ and set $Q=q^T$. We will choose a positive integer $s$ and
+integers $e_1,\dots,e_s\ge2$ so that
+\begin{equation}\label{eq:row}
+ n=q+Q\sum_{i=1}^s q^{e_i},\qquad
+ R_i=q+Q\sum_{j>i}q^{e_j},\qquad R_i+4<q^{e_i}\quad(1\le i\le s).
+\end{equation}
+In particular $n\equiv q\pmod{q^2}$. The separation in \eqref{eq:row}
+will be imposed last. First we prescribe congruence conditions that force
+every candidate index other than $1,n-1$ to share a factor greater than one with $n$.
+
+For an integer $u$ and a positive integer $m$, write $[u]_m$ for the least
+nonnegative residue of $u$ modulo $m$. For $0\le k\le n$, the valuation
+of $\binom nk$ equals the number of positive integers $j$ such that
+\begin{equation}\label{eq:cross}
+ [n]_{q^j}<[k]_{q^j}.
+\end{equation}
+Indeed, counting multiples of each $q^j$ in the three factorials gives a
+sum of terms
+$\lfloor n/q^j\rfloor-\lfloor k/q^j\rfloor-\lfloor(n-k)/q^j\rfloor$.
+Each term equals the indicator of \eqref{eq:cross}. This is the borrow
+form of Kummer's theorem \cite{Kummer}.
+
+\begin{lemma}\label{lem:cuts}
+Suppose that \eqref{eq:row} holds, $0\le k\le n$, $q\nmid k$ and
+$\val_q\binom nk\le T+1$. Then
+\begin{equation}\label{eq:templ}
+  k=c+\sum_{i=1}^s d_i q^{e_i},\quad
+  1\le c<q,\quad 0\le d_i\le Q,\quad
+  \#\{i:0<d_i<Q\}\le T .
+\end{equation}
+All coefficients are integers.
+\end{lemma}
+\begin{proof}
+Level $1$ satisfies \eqref{eq:cross} because $q\mid n$ and $q\nmid k$.
+Thus at most $T$ levels $j\ge2$ remain. Consider the top term, writing
+$n=R+Qq^e$ with $R<q^e$ and $e\ge2$. Divide $k$ by $q^e$ to obtain
+$k=l+dq^e$, where $0\le l<q^e$. The bound $k\le n$ gives $d\le Q$.
+
+If $l>R$, then for every $j=e,\ldots,e+T$ we have
+$[n]_{q^j}=R<l\le[k]_{q^j}$. These $T+1$ levels are impossible.
+Consequently $l\le R$. If $0<d<Q$, then $R<k<q^{e+T}$,
+so level $e+T$ satisfies \eqref{eq:cross}.
+
+For the new pair $(R,l)$, every level satisfying \eqref{eq:cross}
+is strictly below $e$ since $l\le R<q^e$. Below $e$ the residues agree
+with those of the old pair. Thus removing the top term never increases
+the remaining count and decreases it by at least one whenever
+$0<d<Q$. Repeating this operation down the list gives the bound on
+the number of intermediate coefficients. The final remainder is
+at most $q$ and is congruent to $k$ modulo $q$, so it belongs to
+$\{1,\ldots,q-1\}$.
+\end{proof}
+
+We call $(c,d_1,\ldots,d_s)$ in \eqref{eq:templ} a \emph{template}.
+The complementary index $n-k$ has template $(q-c,Q-d_1,\ldots,Q-d_s)$.
+The set of templates depends only on $q,T,s$, independently of the exponents.
+
+
+\newpage
+\section{An auxiliary prime and two counting estimates}\label{sec:aux}
+Every step of the construction will allow each $e_i$ to increase
+independently by multiples of an integer $D>0$. Modulo an auxiliary
+prime $\ell\nmid q$, the possible values of $Qq^{e_i}$ then form a
+multiplicative coset of the group generated by $q^D$.
+We first ensure that this group is large.
+
+\begin{lemma}\label{lem:prime}
+For every integer $g\ge2$ there are arbitrarily large primes
+$\ell\nmid g$ such that $h=\ord_\ell(g)$ satisfies $h^{15}>\ell^7$.
+\end{lemma}
+\begin{proof}
+Take $m=2^b$, $N=m^{15}$ and $t=2m^7$ with $b$ a large positive integer.
+If every prime $\ell\le2N$ not dividing $g$ had $\ord_\ell(g)\le t$,
+then every prime factor of $\binom{2N}{N}$ would divide
+\[
+ U=g\prod_{j=1}^{t}(g^j-1).
+\]
+By \eqref{eq:cross}, the exponent of each prime in the binomial coefficient
+is at most $\log_2(2N)=15b+1$. Hence $\binom{2N}{N}$ divides $U^{15b+1}$.
+Each factor $1+N/i$ for $1\le i\le N$ is at least two. It follows that
+\[
+ 2^N \le \binom{2N}{N}
+   \le U^{15b+1}\le g^{(1+4m^{14})(15b+1)}.
+\]
+For $b\ge80g$ the exponent after converting the last bound to base
+two is at most $80gbm^{14}\le b^2m^{14}<m^{15}=N$.
+Here $\log_2g\le g$ and $b^2<2^b$ for $b\ge5$ by induction.
+This contradiction shows that some $\ell\le2N$ has $h>t$ and $h^{15}>t^{15}>(2N)^7$.
+Since $\ell>h>t$ and $t$ tends to infinity, this proves the claim.
+\end{proof}
+
+Let $A,B$ be nonempty subsets of $\F_\ell$ with sizes $a,b$.
+Write $A+rB=\{x+ry:x\in A,\ y\in B\}$.
+Let $E_r$ count ordered pairs of elements of $A\times B$
+with the same image under $(x,y)\mapsto x+ry$.
+
+\begin{lemma}\label{lem:energy}
+Some $r\in\F_\ell$ satisfies $2\abs{A+rB}\ge\min\{\ell,ab\}$.
+Further, if $H\le\F_\ell^\times$ has size $h$, $BH=B$ and
+$abh>\ell^2$, then $\abs{A+B}>\ell/2$.
+\end{lemma}
+\begin{proof}
+The Cauchy--Schwarz inequality on the fibers of the map gives
+\[
+ \abs{A+rB}E_r\ge (ab)^2,\qquad
+ \sum_{r\in\F_\ell}E_r=\ell ab+a^2b(b-1)\le\ell ab+(ab)^2 .
+\]
+Indeed, a pair with different second coordinates contributes for exactly
+one $r$, and a pair with equal second coordinates contributes only when
+identical. Choosing $r$ with $E_r$ at most its average gives
+$\abs{A+rB}\ge\ell ab/(\ell+ab)$, proving the first assertion.
+
+For every $r$ the quantity $E_r-(ab)^2/\ell$ is nonnegative, and their
+sum is at most $\ell ab$. If $\abs{A+B}\le\ell/2$, then
+$\abs{A+rB}\le\ell/2$ for all $r\in H$. Each of these $h$ terms is
+at least $(ab)^2/\ell$. This gives $abh\le\ell^2$, a contradiction.
+\end{proof}
+
+
+\newpage
+\section{Growth under addition of different cosets}\label{sec:cosets}
+For sets in an abelian group let $A+B$ and $A-B$ be their sumset and
+difference set. In this section $jA$ for a positive integer $j$ denotes
+the sum of $j$ copies of $A$. For scalars in a field we write
+$r\cdot A=\{ra:a\in A\}$. A set $A\subseteq\F_\ell$ is
+\emph{$H$-invariant} if $AH=A$, where $AH$ is the set of products.
+Every sum of nonzero multiplicative cosets of $H$ is $H$-invariant.
+
+\begin{lemma}\label{lem:ratio}
+Let $\ell$ be prime, let $H\le\F_\ell^\times$ have order $h>1$,
+and let $A$ be $H$-invariant of size $a>1$. Then
+\[
+ 2\abs{3A-3A}\ge\min\{\ell,ah\}.
+\]
+\end{lemma}
+\begin{proof}
+Consider
+$\RR=\{(x-y)/(u-v):x,y\in A,\ u,v\in H,\ u\ne v\}$.
+If $\RR=\F_\ell$, choose $r$ by Lemma~\ref{lem:energy} for $A,H$,
+and write $r=(x-y)/(u-v)$. Multiplying the set $A+r\cdot H$ by
+$u-v$ preserves its size and puts it inside $2A-2A\subseteq3A-3A$.
+Indeed $(u-v)a_0+(x-y)h_0$ is the difference of two sums of two
+elements of $A$ for every $a_0\in A$ and $h_0\in H$.
+
+Otherwise choose $z\in A$ with $z\ne0$. The set $\RR$ contains zero.
+Translation by $z$ generates the additive group of the prime field, so
+some $r=(x-y)/(u-v)\in\RR$ satisfies $r+z\notin\RR$. The map
+\[
+ A\times H\longrightarrow\F_\ell,\qquad
+ (a_0,h_0)\longmapsto a_0+(r+z)h_0
+\]
+is injective. A collision at different second coordinates would put
+$r+z$ in $\RR$, and equal second coordinates force identical inputs.
+After multiplication by $u-v$ each image is
+\[
+ (a_0u+xh_0+zuh_0)-(a_0v+yh_0+zvh_0)\in3A-3A .
+\]
+Here $H$ is closed under multiplication. This gives $\abs{3A-3A}\ge ah$.
+\end{proof}
+
+\begin{lemma}[Pl\"unnecke--Ruzsa]\label{lem:pl}
+For finite nonempty sets $A,B$ in an abelian group,
+\[
+ \abs{3A-3A}\abs B^5\le\abs{A+B}^6.
+\]
+\end{lemma}
+\begin{proof}
+We include the argument of Petridis \cite[Theorem~1.2 and \S\S2--3]{Petridis}.
+Choose nonempty $X\subseteq B$ minimizing $\alpha=\abs{X+A}/\abs X$.
+For any finite set $C=\{c_1,\ldots,c_m\}$, put
+$X_j=\{x\in X:x+c_j\notin \bigcup_{i<j}(X+c_i)\}$.
+The new elements contributed by $X+A+c_j$ exclude
+$(X\setminus X_j)+A+c_j$, which was covered earlier. Their number is
+at most $\abs{X+A}-\alpha\abs{X\setminus X_j}=\alpha\abs{X_j}$,
+including the case $X\setminus X_j=\varnothing$. Summing yields
+$\abs{X+A+C}\le\alpha\abs{X+C}$, whence $\abs{X+3A}\le\alpha^3\abs X$.
+
+For each $d\in3A-3A$ fix $u_d,v_d\in3A$ with $u_d-v_d=d$.
+The injection $(x,d)\mapsto(x+u_d,x+v_d)$ gives
+$\abs X\abs{3A-3A}\le\abs{X+3A}^2$.
+Use $\abs X\le\abs B$ and $\alpha\le\abs{B+A}/\abs B$.
+\end{proof}
+
+
+\newpage
+\begin{proposition}[Mixed cosets]\label{prop:mixed}
+Suppose that $\ell>2^{30}$ is prime and $H\le\F_\ell^\times$ has order
+$h$ with $h^{15}\ge\ell^7$. If $m\ge4096$ and $x_1,\ldots,x_m$
+are any nonzero elements of $\F_\ell$, then
+\[
+ x_1\cdot H+\dots+x_m\cdot H=\F_\ell .
+\]
+The cosets may be different or repeated.
+\end{proposition}
+\begin{proof}
+For $H$-invariant $A,B$ of sizes $a,b>1$, write
+$d=\abs{3A-3A}$ and $c=\abs{A+B}$. By Lemmas~\ref{lem:ratio}
+and~\ref{lem:pl},
+\begin{equation}\label{eq:grow}
+ 2c^6\ \ge\ 2d b^5\ \ge\ b^5\min\{\ell,ah\}.
+\end{equation}
+We claim that, for integers $14\le j\le23$,
+\begin{equation}\label{eq:step}
+ a^{30}, b^{30}\ge\ell^j\quad\Longrightarrow\quad c^{30}\ge\ell^{j+1}.
+\end{equation}
+Indeed $h^{30}\ge\ell^{14}$ and $j+7\le30$. Raising
+\eqref{eq:grow} to the thirtieth power gives
+\[
+ 2^{30}(c^{30})^6
+    \ge b^{150}\min\{\ell^{30},a^{30}h^{30}\}
+    \ge \ell^{5j}\ell^{j+7}=\ell(\ell^{j+1})^6.
+\]
+Since $\ell>2^{30}$, this proves \eqref{eq:step}.
+
+First take $m=4096=2^{12}$. The sum of a block of $2^i$ cosets,
+$0\le i\le10$, has size $a$ satisfying
+\[
+ a^{30}\ge \ell^{14+i}.
+\]
+This follows by induction from the single coset bound $h^{30}\ge\ell^{14}$.
+At each step split the block in half and apply \eqref{eq:step} to the
+two $H$-invariant sums. In particular, each block of $1024$ cosets has
+size whose thirtieth power is at least $\ell^{24}$.
+
+Take two such blocks with sizes $a,b$. Then
+\[
+ (abh)^{30}\ge\ell^{24+24+14}=\ell^{62}>\ell^{60}.
+\]
+By Lemma~\ref{lem:energy}, every block of $2048$ cosets has sumset
+of size greater than $\ell/2$. Let $U,V$ be the two resulting sets.
+For each $z\in\F_\ell$, the sets $U$ and $z-V$ intersect, proving
+$U+V=\F_\ell$. For $m>4096$ fix an arbitrary element in each extra
+coset. Their sum merely translates the whole field.
+\end{proof}
+
+\shorttitle{Why uniformity matters}
+When a new prime is introduced, some earlier congruences on the
+exponents may already be in force. They determine which coset each
+term can reach. Proposition~\ref{prop:mixed} uses only the number of
+available terms, so we may fix their total number before selecting
+any of these auxiliary primes.
+
+
+\newpage
+\section{Simultaneous congruences for the templates}\label{sec:build}
+Fix $L=4096$ and $W=(L+T)Q$. The aim is to exclude every template
+whose value $k$ lies strictly between $1$ and $n-1$. All our operations
+on exponents have the form
+\begin{equation}\label{eq:move}
+   e_i\longmapsto e_i+D t_i,\qquad t_i\in\ZZ_{\ge0}.
+\end{equation}
+The $t_i$ may be chosen independently. At any stage the common step
+$D$ may be replaced by a positive multiple. Previously imposed
+congruences modulo $m$ persist whenever $q^D\equiv1\pmod m$.
+
+\subsection{One preliminary modulus}
+Let $S$ be the product of the positive integers at most $q+Wq^2+7$
+that are not divisible by $q$. Thus $\gcd(q,S)=1$, and
+\begin{equation}\label{eq:sd}
+ c+u q^2\mid S\qquad(1\le c<q,\quad 0\le u\le W).
+\end{equation}
+Choose a positive period $D$ of $q$ modulo $S$ and a positive integer
+$s$ satisfying $q+sQq^2\equiv0\pmod S$. Such a period exists by
+finiteness of the unit group, and $Qq^2$ is a unit modulo $S$.
+We may take $s$ arbitrarily large. Fix it now and start with $e_i=2$
+for every $i$. For all later choices of the exponents,
+\[
+ n=q+Q\sum_iq^{e_i}\equiv0\pmod S,\qquad q^{e_i}\equiv q^2\pmod S .
+\]
+Also $q\mid n$. Each of $2,7$ is either $q$ or a factor of $S$,
+so $14\mid n$.
+
+Consider a template with fewer than $L$ coefficients equal to $Q$.
+At most $T$ other coefficients are positive. Thus $u=\sum_i d_i\le W$.
+Its value $k$ satisfies $k\equiv c+u q^2\pmod S$, so by \eqref{eq:sd}
+the integer $c+u q^2$ divides both $k$ and $n$. If this integer is one,
+then $c=1$ and all $d_i=0$, giving $k=1$. Hence a coprime index
+of this kind must be $1$. Applying the same argument to $n-k$ shows
+that fewer than $L$ zero coefficients force $k=n-1$ for a coprime index.
+
+\subsection{The remaining templates}
+There are finitely many templates with at least $L$ entries equal to
+$Q$ and at least $L$ entries equal to zero. The following argument
+handles one at a time. For the current step $D$ apply
+Lemma~\ref{lem:prime} to $g=q^D$, choosing $\ell>2^{30}$ with
+$H=\langle q^D\bmod\ell\rangle$ of order $h$ satisfying $h^{15}>\ell^7$.
+Since $\ell\nmid q$, all $Qq^{e_i}$ are nonzero modulo $\ell$.
+Under \eqref{eq:move} each $Qq^{e_i}$ can independently attain every
+residue in the coset $(Qq^{e_i})\cdot H$.
+
+
+\newpage
+Keep the exponents with $0<d_i<Q$ fixed. Put
+$I=\{i:d_i=Q\}$ and $J=\{i:d_i=0\}$. For suitable fixed residues
+$\alpha,\beta\in\F_\ell$, the new values satisfy
+\[
+ \begin{aligned}
+ k     &\equiv \alpha+\sum_{i\in I}Qq^{e_i}(q^D)^{t_i}\pmod\ell,\\
+ n-k   &\equiv \beta +\sum_{i\in J}Qq^{e_i}(q^D)^{t_i}\pmod\ell .
+ \end{aligned}
+\]
+Proposition~\ref{prop:mixed} applies to each sum. Choose the $t_i$ for
+$i\in I$ to make the first expression zero, and those for $i\in J$ to
+make the second zero. The two choices are compatible because $I$ and
+$J$ are disjoint. This makes $\ell$ a common divisor of $n$ and $k$.
+
+Replace $D$ by $D\,\ord_\ell(q)$ after updating the exponents.
+All old congruences persist and the new divisibility persists as well.
+Induction over the finite list proves that every remaining template
+has a common prime divisor with its row. Each step works for an
+arbitrary positive current $D$. No assumption about simultaneous
+primitive roots or the distribution of primes in progressions is needed.
+
+\subsection{Separation and the central band}
+Starting with $i=s$ and working towards $i=1$, increase each exponent
+by a multiple of the final step $D$ until $R_i+4<q^{e_i}$.
+The value of $R_i$ depends only on the already fixed tail.
+At the first coordinate take the exponent large enough to have
+$n>\max\{B,q\}$. This establishes \eqref{eq:row} and preserves every
+divisibility condition above.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The resulting $n$ satisfies $q\parallel n$. Since $14\mid n$, it is even
+and has at least two distinct prime factors. Powers of two modulo seven
+cycle through $1,2,4$, so $n$ cannot equal $2^r+2$.
+If $\gcd(n,k)=1$, then $q\nmid k$. For $1<k<n-1$ a valuation at most
+$T+1$ would give a template by Lemma~\ref{lem:cuts}.
+Both parts of the construction exclude such a coprime index.
+This proves \eqref{eq:strong}.
+
+Let $X=Qq^{e_1}$. As $X$ is a prime power and $n$ is not,
+$X\le P<n$. As $Q\ge2$, we have $n-X+4<q^{e_1}\le X/2$, so $n+4<2P$.
+If $n/2$ is even take $k_0=n/2-1$, otherwise take $k_0=n/2-2$.
+Then $n-P<k_0<P$, and $k_0$ is odd. Since
+$\gcd(n,k_0)$ divides $n-2k_0\in\{2,4\}$, we have $k_0\in\ind(n)$.
+
+Thus $G(n)>0$. Since $P<n$, every $k\in\ind(n)$ satisfies
+$1<k<n-1$. Consequently $q^{T+2}\mid G(n)$, whereas
+$\val_q(np)=1+\val_q(p)\le2$. It follows that $\delta_q(n)\ge T$
+and, as $T\ge1$, $G(n)\ne np$.
+\end{proof}
+
+
+\newpage
+\section{The least cutoff and the factor \texorpdfstring{$np$}{np}}\label{sec:width}
+Chung first defines $b(n)$ as the least nonnegative integer $b$ for
+which all coefficients $\binom nk$ with $b<k<n-b$ have a common
+divisor greater than one \cite[p.~2]{Chung}. The coprimality
+condition is imposed only when passing to $B_1(n)$. We verify this
+minimum directly on the rows constructed above. In particular, no
+general theorem about this minimum is needed in the proof.
+
+\begin{proposition}\label{prop:width}
+Suppose that $P=p^e$ is the largest prime power at most $n$, with
+$P<n$ and $2(n-P)<P$. Then the least cutoff is $b=n-P$, and
+$np\mid\binom nk$ for every $k\in\ind(n)$.
+\end{proposition}
+\begin{proof}
+For $n-P<k<P$ both $k$ and $n-k$ are less than $P$, while their
+sum is at least $P$. Hence there is a carry at level $e$ in base $p$,
+and $p\mid\binom nk$.
+
+Let $0\le a<n-P$. If the coefficients with $a<k<n-a$ had a
+common divisor greater than one, they would have a common prime
+divisor $r$. Set
+\[
+ z=r^{\lfloor\log_r n\rfloor},\qquad j=z\lfloor P/z\rfloor.
+\]
+We have $z\le P$ by maximality of $P$, including the case $z=1$.
+Since $0\le P-j<z\le j$, we obtain
+\[
+ a<n-P<P/2<j\le P<n-a.
+\]
+For each $i\ge1$, either $r^i\le z$, in which case $r^i\mid j$,
+or $r^i>n$. In neither case is there a borrow when subtracting $j$
+from $n$ at level $i$. This contradicts $r\mid\binom nj$.
+
+Now let $\gcd(n,k)=1$ and $n-P<k<P$. As $n-1\ge P$,
+the same carry at level $e$ gives $p\mid\binom{n-1}{k-1}$.
+From
+\[
+ k\binom nk=n\binom{n-1}{k-1}
+\]
+we get $n\mid\binom nk$. If $p\nmid k$, we may cancel $k$ against
+$np$ directly. If $p\mid k$, then $p\nmid n$, so the divisibilities
+by $n$ and by $p$ combine. In both cases $np\mid\binom nk$.
+\end{proof}
+
+For our rows, $2(n-P)\le 2(n-X)<X\le P$ by the separation
+in \eqref{eq:row}. Thus $G(n)/(np)$ is a positive integer and
+its $q$-adic valuation is at least $T$.
+
+\newpage
+\section{Scope and formal verification}\label{sec:formal}
+The construction is an existence proof. The number of templates and
+the successive periods can be extremely large. In particular, the
+argument does not locate the smallest counterexample. Ouazani
+\cite{Ouazani,Discussion} reported that the bound of two held for all
+eligible even rows up to $10^8$ with a nonempty band. This finite
+observation is consistent with Theorem~\ref{th:main}. Our proof uses no
+numerical search and requires no estimate for gaps between prime powers.
+
+The accompanying Lean~4.24.0 project uses Mathlib~v4.24.0. The main
+entry point is \code{Growth.lean}. The following correspondence records
+the principal parts of the formal proof. The last seven rows use paths relative to \code{Growth/}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.47\linewidth}p{.475\linewidth}@{}}
+\toprule
+\textbf{Mathematical statement} & \textbf{Lean source}\\
+\midrule
+Central band and maximum prime power & \code{Chung/Band.lean}\\
+Lemma~\ref{lem:cuts} and templates & \code{Blocks.lean}, \code{Carries.lean}\\
+Lemmas~\ref{lem:prime} and~\ref{lem:energy} & \code{Primes.lean}, \code{Energy.lean}\\
+Lemmas~\ref{lem:ratio} and~\ref{lem:pl}, growth & \code{Ratio.lean}, \code{Doubling.lean}\\
+Proposition~\ref{prop:mixed} applied to powers & \code{Cosets.lean}, \code{PowerCosets.lean}\\
+Choosing all congruences & \code{Assign.lean}, \code{Arrange.lean}, \code{Sparse.lean}\\
+Transfer to $G(n)$ and $\delta_q(n)$ & \code{Transfer.lean}\\
+Proposition~\ref{prop:width} & \code{Width.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The statement \code{Growth.original} expands the minimum defining $b(n)$,
+the coprimality filter, the gcd and the integer subtraction.
+The theorem \code{Growth.unbounded} uses a witness predicate, and
+\code{Growth.infinitely_many} gives infinitude for each fixed $q,T$.
+The audit \code{tools/Match.lean} applies \code{Growth.unbounded_excess}
+directly to the formulation with $b=n-P$. Mathlib supplies proofs of
+Kummer's formula and the Pl\"unnecke--Ruzsa inequality. The source
+package includes verification commands and logs.
+
+\begingroup\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{Chung} C.-L. Chung,
+\emph{On the greatest common divisor of central binomial coefficients
+with coprime lower and upper indices}, 7 December 2026.
+\href{https://arxiv.org/abs/2612.11603v1}{arXiv:2612.11603v1},
+\href{https://arxiv.org/pdf/2612.11603v1\#page=11}{p.~11}.
+\bibitem{Kummer} E.~E. Kummer,
+\emph{\"Uber die Erg\"anzungss\"atze zu den allgemeinen Reciprocit\"atsgesetzen},
+J. Reine Angew. Math. \textbf{44} (1852), 93--146.
+\href{https://doi.org/10.1515/crll.1852.44.93}{doi:10.1515/crll.1852.44.93}.
+\bibitem{Ouazani} C. Ouazani,
+\emph{Infinitely many counterexamples to a conjecture of Chung on central
+binomial coefficients}, Zenodo, version 2, 2026.
+\href{https://doi.org/10.5281/zenodo.25564636}{doi:10.5281/zenodo.25564636}.
+\bibitem{Discussion} C. Ouazani, computational report of 23 December 2026,
+\href{https://github.com/the-omega-institute/trureturing/issues/42912\#issuecomment-7993088884}{trureturing discussion \#42912}.
+\bibitem{Petridis} G. Petridis,
+\emph{New proofs of Pl\"unnecke-type estimates for product sets in groups},
+2011. \href{https://arxiv.org/abs/1101.3507v3}{arXiv:1101.3507v3}.
+\end{thebibliography}
+\endgroup
+\noindent{\footnotesize\color{muted}AI-assisted research draft. No claim of priority or peer review is made.}
+\end{document}
+

@@ -1,0 +1,6 @@
+Permitted axiom: Quot.sound
+Permitted axiom: propext
+Permitted axiom: Classical.choice
+Kernel environment rebuilt from zero with trustLevel=0
+Checked 8739 regenerated constants, 438 under Staircase
+PASS Staircase.conjecture_6_1

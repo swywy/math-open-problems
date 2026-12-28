@@ -1,0 +1,21 @@
+m=5, n= 6, minimum= 8, count=13
+m=5, n=11, minimum=14, count=8
+m=5, n=16, minimum=20, count=8
+m=5, n=21, minimum=26, count=8
+m=5, n=26, minimum=32, count=8
+PASS width 5: all 1024 entries, A[22] + 6 -> A[27]
+m=6, n= 8, minimum=12, count=2
+m=6, n=15, minimum=22, count=2
+m=6, n=22, minimum=32, count=2
+m=6, n=29, minimum=42, count=2
+PASS width 6: all 4096 entries, A[23] + 10 -> A[30]
+m=7, n= 4, minimum= 7, count=2
+m=7, n= 7, minimum=12, count=2
+m=7, n=10, minimum=17, count=2
+m=7, n=13, minimum=22, count=2
+m=7, n=16, minimum=27, count=2
+m=7, n=19, minimum=32, count=2
+m=7, n=22, minimum=37, count=2
+m=7, n=25, minimum=42, count=2
+m=7, n=28, minimum=47, count=2
+PASS width 7: all 16384 entries, A[26] + 5 -> A[29]

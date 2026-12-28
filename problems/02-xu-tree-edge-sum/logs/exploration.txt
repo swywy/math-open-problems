@@ -1,0 +1,53 @@
+4 1 0 nonconst 0 both leaves 0
+
+5 2 0 nonconst 0 both leaves 0
+
+6 6 0 nonconst 0 both leaves 0
+
+7 9 1 nonconst 0 both leaves 0
+((1, 1, 1), (2, 0, 0, 0))
+8 20 0 nonconst 0 both leaves 0
+
+9 29 1 nonconst 1 both leaves 0
+((3, 1, 1), (2, 0, 0, 0, 0, 0))
+10 61 0 nonconst 0 both leaves 0
+
+11 83 3 nonconst 2 both leaves 0
+((5, 1, 1), (2, 0, 0, 0, 0, 0, 0, 0))
+((3, 3, 1), (2, 0, 0, 0, 0, 0, 0, 0))
+((1, 1, 1, 1, 1), (4, 0, 0, 0, 0, 0))
+12 157 0 nonconst 0 both leaves 0
+
+13 217 4 nonconst 2 both leaves 0
+((7, 1, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((5, 3, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((3, 3, 3), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+14 397 0 nonconst 0 both leaves 0
+
+15 528 8 nonconst 5 both leaves 0
+((9, 1, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((7, 3, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((5, 5, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+16 914 0 nonconst 0 both leaves 0
+
+17 1220 10 nonconst 8 both leaves 0
+((11, 1, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((9, 3, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((7, 5, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+18 2053 0 nonconst 0 both leaves 0
+
+19 2694 16 nonconst 14 both leaves 0
+((13, 1, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((11, 3, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+((9, 5, 1), (2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
+20 4375 0 nonconst 0 both leaves 0
+21 5718 20 nonconst 17 both leaves 0
+22 9085 0 nonconst 0 both leaves 0
+23 11741 35 nonconst 28 both leaves 0
+24 18165 0 nonconst 0 both leaves 0
+25 23410 45 nonconst 40 both leaves 0
+26 35632 0 nonconst 0 both leaves 0
+27 45459 70 nonconst 67 both leaves 0
+28 67816 0 nonconst 0 both leaves 0
+29 86248 89 nonconst 81 both leaves 0
+30 126844 0 nonconst 0 both leaves 0

@@ -1,0 +1,221 @@
+[
+  {
+    "width": 5,
+    "vertices": 495,
+    "arcs": 1616,
+    "cyclic_SCCs": {
+      "cycle": 5
+    },
+    "profiles": [
+      {
+        "residue": 1,
+        "vertices": 12,
+        "cycles": 1,
+        "branching": 0,
+        "max_cyclic_chain": 1,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 2,
+        "vertices": 197,
+        "cycles": 5,
+        "branching": 0,
+        "max_cyclic_chain": 5,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 3,
+        "vertices": 134,
+        "cycles": 4,
+        "branching": 0,
+        "max_cyclic_chain": 4,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 4,
+        "vertices": 81,
+        "cycles": 3,
+        "branching": 0,
+        "max_cyclic_chain": 3,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 5,
+        "vertices": 44,
+        "cycles": 2,
+        "branching": 0,
+        "max_cyclic_chain": 2,
+        "max_branching_chain": 0
+      }
+    ],
+    "excursions": {}
+  },
+  {
+    "width": 6,
+    "vertices": 1673,
+    "arcs": 6755,
+    "cyclic_SCCs": {
+      "cycle": 7
+    },
+    "profiles": [
+      {
+        "residue": 1,
+        "vertices": 14,
+        "cycles": 1,
+        "branching": 0,
+        "max_cyclic_chain": 1,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 2,
+        "vertices": 127,
+        "cycles": 3,
+        "branching": 0,
+        "max_cyclic_chain": 3,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 3,
+        "vertices": 561,
+        "cycles": 7,
+        "branching": 0,
+        "max_cyclic_chain": 5,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 4,
+        "vertices": 203,
+        "cycles": 4,
+        "branching": 0,
+        "max_cyclic_chain": 2,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 5,
+        "vertices": 55,
+        "cycles": 2,
+        "branching": 0,
+        "max_cyclic_chain": 2,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 6,
+        "vertices": 289,
+        "cycles": 5,
+        "branching": 0,
+        "max_cyclic_chain": 4,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 7,
+        "vertices": 60,
+        "cycles": 2,
+        "branching": 0,
+        "max_cyclic_chain": 1,
+        "max_branching_chain": 0
+      }
+    ],
+    "excursions": {}
+  },
+  {
+    "width": 7,
+    "vertices": 1731,
+    "arcs": 8301,
+    "cyclic_SCCs": {
+      "branch": 3,
+      "cycle": 3
+    },
+    "profiles": [
+      {
+        "residue": 1,
+        "vertices": 6,
+        "cycles": 1,
+        "branching": 0,
+        "max_cyclic_chain": 1,
+        "max_branching_chain": 0
+      },
+      {
+        "residue": 2,
+        "vertices": 103,
+        "cycles": 2,
+        "branching": 1,
+        "max_cyclic_chain": 3,
+        "max_branching_chain": 1
+      },
+      {
+        "residue": 3,
+        "vertices": 253,
+        "cycles": 3,
+        "branching": 2,
+        "max_cyclic_chain": 5,
+        "max_branching_chain": 2
+      }
+    ],
+    "excursions": {
+      "A": [
+        [
+          "B",
+          "57 12 46 2 57 13"
+        ],
+        [
+          "B",
+          "357 1 46 2 57 13"
+        ],
+        [
+          "a",
+          "157 3 16 4 27 5"
+        ],
+        [
+          "a",
+          "257 3 16 4 27 5"
+        ]
+      ],
+      "B": [
+        [
+          "A",
+          "6 24 7 135 5 27 4 16 3"
+        ],
+        [
+          "A",
+          "6 24 67 13 5 27 4 16 3"
+        ],
+        [
+          "b",
+          "6 24 7 135 7 24 6 13 57"
+        ]
+      ],
+      "a": [
+        [
+          "A",
+          "136 5 27 4 16 3"
+        ],
+        [
+          "A",
+          "137 5 27 4 16 3"
+        ],
+        [
+          "b",
+          "13 67 24 6 13 57"
+        ],
+        [
+          "b",
+          "135 7 24 6 13 57"
+        ]
+      ],
+      "b": [
+        [
+          "B",
+          "2 46 1 357 1 46 2 57 13"
+        ],
+        [
+          "a",
+          "2 46 1 357 3 16 4 27 5"
+        ],
+        [
+          "a",
+          "2 46 12 57 3 16 4 27 5"
+        ]
+      ]
+    }
+  }
+]

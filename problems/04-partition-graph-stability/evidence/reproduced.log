@@ -1,0 +1,7 @@
+coefficient and marked-rank algorithms agree through h=50
+all vertex and edge counts agree for 34 rows through h=16
+labelled comparisons through h=14
+vertex visits across all runs: 12198894
+unordered edges counted across all runs: 228730857
+full labelled edge entries across all runs: 61295218
+All independent computations reproduced the included logs.

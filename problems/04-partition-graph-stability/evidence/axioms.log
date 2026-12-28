@@ -1,0 +1,34 @@
+def Staircase.rho : ℕ → ℕ :=
+fun q => (4 * q + 1).sqrt - 1
+def Staircase.d : Shape → ℕ :=
+fun X => (YoungDiagram.rowLens X).toFinset.card
+def Staircase.D : Shape → Shape → ℕ :=
+fun X Y => (symmDiff X.cells Y.cells).card
+def Staircase.wt : Twin → ℕ :=
+fun p => YoungDiagram.card p.1 + YoungDiagram.card p.2
+def Staircase.V : ℕ → Type :=
+fun q => { p // wt p = q ∧ d p.1 + d p.2 = rho q }
+def Staircase.diff : Twin → Twin → ℕ :=
+fun x y => D x.1 y.1 + D x.2 y.2
+def Staircase.H : (q : ℕ) → SimpleGraph (V q) :=
+fun q => { Adj := fun x y => diff ↑x ↑y = 2, symm := ⋯, loopless := ⋯ }
+def Staircase.edges : ℕ → ℕ :=
+fun q => Nat.card ↑(H q).edgeSet
+Staircase.square_balance (h : ℕ) : edges ((h + 1) ^ 2 + h) = edges ((h + 2) ^ 2 + h) + (2 * h ^ 2 + h + 1)
+Staircase.product_balance (h : ℕ) (hh : 1 ≤ h) :
+  edges (h * (h + 1) + h) + 2 * h = edges ((h + 1) * (h + 2) + h) + (4 * h ^ 2 + 2)
+Staircase.conjecture_6_1 :
+  (∀ (h k l : ℕ), h + 2 ≤ k → h + 2 ≤ l → Nonempty (H (k ^ 2 + h) ≃g H (l ^ 2 + h))) ∧
+    (∀ (h k l : ℕ), h + 1 ≤ k → h + 1 ≤ l → Nonempty (H (k * (k + 1) + h) ≃g H (l * (l + 1) + h))) ∧
+      (∀ (h : ℕ), edges ((h + 1) ^ 2 + h) - edges ((h + 2) ^ 2 + h) = 2 * h ^ 2 + h + 1) ∧
+        ∀ (h : ℕ), 1 ≤ h → edges (h * (h + 1) + h) - edges ((h + 1) * (h + 2) + h) = 4 * h ^ 2 - 2 * h + 2
+'Staircase.staircase_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.Label.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.Upper.block_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.square_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.product_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.square_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.product_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.square_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.product_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staircase.conjecture_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]

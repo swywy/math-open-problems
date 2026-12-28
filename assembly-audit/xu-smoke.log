@@ -1,0 +1,42 @@
+n=7: S=22 -> 21, scores for all 288 separated orders [18, 20, 22, 24]
+cyclic positions: 37 -> 23 = 5 mod 6
+block gluing: 18 = 18; one spare position: 12 -> 20 = 20
+compatible congruences: Q=5 -> 23 = P, shift=3
+n=13: Q=17 -> 19, S=82 -> 78 for J=1, but 82 -> 80 for J=2
+n=9: P=5 Q=8 S=39 -> 36 after a nonincident leaf moves
+PASS: report examples
+PASS n=7 edges=6 S_direct=S_cuts=21
+PASS n=9 edges=8 S_direct=S_cuts=36
+PASS n=13 edges=12 S_direct=S_cuts=78
+seed 20261227
+negative certificate tests rejected 11 of 11
+modular multiset-target checks 5724 moduli 1.. 6 random 5000
+degree pairs 2 1 cumulative 1
+degree pairs 3 1 cumulative 2
+degree pairs 4 2 cumulative 4
+degree pairs 5 3 cumulative 7
+degree pairs 6 7 cumulative 14
+degree pairs 7 10 cumulative 24
+degree pairs 8 21 cumulative 45
+degree pairs 9 30 cumulative 75
+degree pairs 10 62 cumulative 137
+degree pairs 11 84 cumulative 221
+degree pairs 12 158 cumulative 379
+degree pairs 13 218 cumulative 597
+degree pairs 14 398 cumulative 995
+degree pairs 15 529 cumulative 1524
+random including subdivisions 300
+large path star random 10000
+coverage (traces may include several branches) {"congruent": 259, "empty": 358, "large-spacing": 69, "many-out": 11, "modular-block": 57, "none": 1699, "one-column": 975, "one-spare": 78, "parity": 11, "parity-mid": 11, "single-block": 1061, "single-in": 54, "single-out": 63, "singleton": 1, "star": 16, "subdivision": 130, "suffix-shift": 43}
+PASS
+export metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '7e01a1bf5c70fc6167d49c345d3bf80596e9a79b', 'version': '4.28.0'}}
+NDJSON records 938993 SHA256 of decompressed bytes 83af161e8d2b89e8ad1ead36d61020d18b96ebcb4e48f383d77bcc3415833fdf
+selected record types {'axiom': 3, 'def': 2691, 'opaque': 2, 'thm': 6252}
+theorem records ['Literal.question', 'Xu.sum_existence']
+axiom records ['Classical.choice', 'Quot.sound', 'propext']
+PASS record inventory only. Type checking is a separate step.
+Lean names in report footers checked against audit output 35
+Reference export digest matches both logs 83af161e8d2b89e8ad1ead36d61020d18b96ebcb4e48f383d77bcc3415833fdf
+Test counters and sample coverage agree 17 trace keys
+PASS: document/log consistency only
+PASS: offline smoke test. Use lean.sh or external.sh for proof checking.

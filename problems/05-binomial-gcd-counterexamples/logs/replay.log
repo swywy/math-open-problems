@@ -1,0 +1,19 @@
+project module Chung.Base: 0 declarations
+project module Chung.Forms: 55 declarations
+project module Chung.Carries: 32 declarations
+project module Chung.Cover: 22 declarations
+project module Chung.Data: 3 declarations
+project module Chung.Kernel: 10 declarations
+project module Chung.Band: 41 declarations
+project module Chung: 12 declarations
+modules=8, external direct imports=14, safe=170, unsafe/partial skipped=5
+checked: Chung.interior
+checked: Chung.family_counterexample
+checked: Chung.family_not_special
+checked: Chung.infinitely_many
+checked: Chung.refute_bound
+Lean kernel replay PASS: 170 safe declarations, no project axioms.
+
+real	1m9.830s
+user	0m45.607s
+sys	0m13.881s

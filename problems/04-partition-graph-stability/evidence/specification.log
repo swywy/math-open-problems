@@ -1,0 +1,5 @@
+'Specification.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Specification.square_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Specification.product_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Specification.sharp_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Specification.sharp_product' depends on axioms: [propext, Classical.choice, Quot.sound]

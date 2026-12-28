@@ -1,0 +1,5 @@
+# width period start full-vector-base e_bound n_min_in_conjecture
+5  5  16 19 4 16
+7  7  11 25 4 11
+9  17 28 34 6 2
+11 35 23 52 7 2

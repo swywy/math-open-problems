@@ -1,0 +1,10 @@
+n=7: S=22 -> 21, scores for all 288 separated orders [18, 20, 22, 24]
+cyclic positions: 37 -> 23 = 5 mod 6
+block gluing: 18 = 18; one spare position: 12 -> 20 = 20
+compatible congruences: Q=5 -> 23 = P, shift=3
+n=13: Q=17 -> 19, S=82 -> 78 for J=1, but 82 -> 80 for J=2
+n=9: P=5 Q=8 S=39 -> 36 after a nonincident leaf moves
+PASS: report examples
+PASS n=7 edges=6 S_direct=S_cuts=21
+PASS n=9 edges=8 S_direct=S_cuts=36
+PASS n=13 edges=12 S_direct=S_cuts=78

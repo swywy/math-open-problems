@@ -1,0 +1,15 @@
+w=5: exact full-vector drift 16->21 +6; closed states=3; stable count=8
+  length=6: optimum=8, count=13
+  length=11: optimum=14, count=8
+  length=16: optimum=20, count=8
+w=6: exact full-vector drift 15->22 +10; closed states=2; stable count=2
+  length=8: optimum=12, count=2
+  length=15: optimum=22, count=2
+w=7: exact full-vector drift 19->22 +5; closed states=2; stable count=2
+  length=4: optimum=7, count=2
+  length=7: optimum=12, count=2
+  length=10: optimum=17, count=2
+  length=13: optimum=22, count=2
+  length=16: optimum=27, count=2
+  length=19: optimum=32, count=2
+PASS: all three conjectured sequences, all k >= 1, by the recurrence-period argument.

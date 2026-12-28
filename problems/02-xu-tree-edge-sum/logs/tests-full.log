@@ -1,0 +1,59 @@
+seed 20261227
+negative certificate tests rejected 11 of 11
+modular multiset-target checks 2174501 moduli 1.. 10 random 5000
+degree pairs 2 1 cumulative 1
+degree pairs 3 1 cumulative 2
+degree pairs 4 2 cumulative 4
+degree pairs 5 3 cumulative 7
+degree pairs 6 7 cumulative 14
+degree pairs 7 10 cumulative 24
+degree pairs 8 21 cumulative 45
+degree pairs 9 30 cumulative 75
+degree pairs 10 62 cumulative 137
+degree pairs 11 84 cumulative 221
+degree pairs 12 158 cumulative 379
+degree pairs 13 218 cumulative 597
+degree pairs 14 398 cumulative 995
+degree pairs 15 529 cumulative 1524
+degree pairs 16 915 cumulative 2439
+degree pairs 17 1221 cumulative 3660
+degree pairs 18 2054 cumulative 5714
+degree pairs 19 2695 cumulative 8409
+degree pairs 20 4376 cumulative 12785
+degree pairs 21 5719 cumulative 18504
+degree pairs 22 9086 cumulative 27590
+degree pairs 23 11742 cumulative 39332
+degree pairs 24 18166 cumulative 57498
+degree pairs 25 23411 cumulative 80909
+degree pairs 26 35633 cumulative 116542
+degree pairs 27 45460 cumulative 162002
+degree pairs 28 67817 cumulative 229819
+degree pairs 29 86249 cumulative 316068
+degree pairs 30 126845 cumulative 442913
+degree pairs 31 160222 cumulative 603135
+degree pairs 32 232107 cumulative 835242
+networkx 3.5
+free-tree counts independently recomputed, distinct center codes required
+unlabeled trees 2 1 cumulative including singleton 2
+unlabeled trees 3 1 cumulative including singleton 3
+unlabeled trees 4 2 cumulative including singleton 5
+unlabeled trees 5 3 cumulative including singleton 8
+unlabeled trees 6 6 cumulative including singleton 14
+unlabeled trees 7 11 cumulative including singleton 25
+unlabeled trees 8 23 cumulative including singleton 48
+unlabeled trees 9 47 cumulative including singleton 95
+unlabeled trees 10 106 cumulative including singleton 201
+unlabeled trees 11 235 cumulative including singleton 436
+unlabeled trees 12 551 cumulative including singleton 987
+unlabeled trees 13 1301 cumulative including singleton 2288
+unlabeled trees 14 3159 cumulative including singleton 5447
+unlabeled trees 15 7741 cumulative including singleton 13188
+unlabeled trees 16 19320 cumulative including singleton 32508
+unlabeled trees 17 48629 cumulative including singleton 81137
+unlabeled trees 18 123867 cumulative including singleton 205004
+unlabeled trees 19 317955 cumulative including singleton 522959
+unlabeled trees 20 823065 cumulative including singleton 1346024
+random including subdivisions 10000
+large path star random 10000
+coverage (traces may include several branches) {"congruent": 98962, "empty": 464285, "large-spacing": 1639, "many-out": 454, "modular-block": 59686, "none": 2186933, "one-column": 1458424, "one-spare": 165026, "parity": 454, "parity-mid": 164, "single-block": 2026748, "single-in": 1743, "single-out": 2138, "singleton": 1, "star": 76, "subdivision": 4041, "suffix-shift": 1207}
+PASS

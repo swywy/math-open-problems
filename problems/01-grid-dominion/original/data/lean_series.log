@@ -1,0 +1,7 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking additional coefficient identities with previously compiled dependencies
+lean -j1 -s 65536 -DwarningAsError=true -o .build/Functions.olean Functions.lean
+'Grid.Exact.functions5' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.Exact.functions6' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.Exact.functions7' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.Exact.fifteen' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

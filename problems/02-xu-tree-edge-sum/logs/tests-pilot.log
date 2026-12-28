@@ -1,0 +1,43 @@
+seed 20261227
+negative certificate tests rejected 11 of 11
+modular multiset-target checks 5724 moduli 1.. 6 random 5000
+degree pairs 2 1 cumulative 1
+degree pairs 3 1 cumulative 2
+degree pairs 4 2 cumulative 4
+degree pairs 5 3 cumulative 7
+degree pairs 6 7 cumulative 14
+degree pairs 7 10 cumulative 24
+degree pairs 8 21 cumulative 45
+degree pairs 9 30 cumulative 75
+degree pairs 10 62 cumulative 137
+degree pairs 11 84 cumulative 221
+degree pairs 12 158 cumulative 379
+degree pairs 13 218 cumulative 597
+degree pairs 14 398 cumulative 995
+degree pairs 15 529 cumulative 1524
+degree pairs 16 915 cumulative 2439
+degree pairs 17 1221 cumulative 3660
+degree pairs 18 2054 cumulative 5714
+degree pairs 19 2695 cumulative 8409
+degree pairs 20 4376 cumulative 12785
+degree pairs 21 5719 cumulative 18504
+degree pairs 22 9086 cumulative 27590
+networkx 3.5
+free-tree counts independently recomputed, distinct center codes required
+unlabeled trees 2 1 cumulative including singleton 2
+unlabeled trees 3 1 cumulative including singleton 3
+unlabeled trees 4 2 cumulative including singleton 5
+unlabeled trees 5 3 cumulative including singleton 8
+unlabeled trees 6 6 cumulative including singleton 14
+unlabeled trees 7 11 cumulative including singleton 25
+unlabeled trees 8 23 cumulative including singleton 48
+unlabeled trees 9 47 cumulative including singleton 95
+unlabeled trees 10 106 cumulative including singleton 201
+unlabeled trees 11 235 cumulative including singleton 436
+unlabeled trees 12 551 cumulative including singleton 987
+unlabeled trees 13 1301 cumulative including singleton 2288
+unlabeled trees 14 3159 cumulative including singleton 5447
+random including subdivisions 1200
+large path star random 10000
+coverage (traces may include several branches) {"congruent": 3777, "empty": 6218, "large-spacing": 347, "many-out": 58, "modular-block": 855, "none": 33699, "one-column": 21487, "one-spare": 2143, "parity": 58, "parity-mid": 43, "single-block": 25964, "single-in": 217, "single-out": 265, "singleton": 1, "star": 37, "subdivision": 519, "suffix-shift": 153}
+PASS

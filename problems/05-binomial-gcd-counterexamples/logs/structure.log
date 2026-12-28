@@ -1,0 +1,33 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+[compile] Chung/Base.lean
+[compile] Chung/Forms.lean
+[compile] Chung/Band.lean
+[compile] Growth/Primes.lean
+[compile] Growth/Energy.lean
+[compile] Growth/Ratio.lean
+[compile] Growth/Doubling.lean
+[compile] Growth/Cosets.lean
+[compile] Growth/PowerCosets.lean
+[compile] Growth/Blocks.lean
+[compile] Growth/Assign.lean
+[compile] Growth/Arrange.lean
+[compile] Growth/Sparse.lean
+[compile] Growth/Carries.lean
+[lemmas]
+'Growth.prime_for_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.mixed_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.power_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.fix_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.build_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.low_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Growth.build_row {q T : ℕ} (hq : Nat.Prime q) (hT : 0 < T) (B : ℕ) :
+  ∃ es,
+    es ≠ [] ∧
+      Growth.good q (q ^ T) es ∧
+        B < Growth.row q (q ^ T) es ∧
+          2 ∣ Growth.row q (q ^ T) es ∧ 7 ∣ Growth.row q (q ^ T) es ∧ Growth.Covered q (q ^ T) T es
+Growth.low_form {q k b T : ℕ} {es : List ℕ} (hq : Nat.Prime q) (hg : Growth.good q (q ^ T) es)
+  (hk : k ≤ Growth.row q (q ^ T) es) (hkq : k % q ≠ 0) (hb : b ≤ T)
+  (hc : Growth.Budget q (Growth.row q (q ^ T) es) k b) :
+  ∃ ds, ds.length = es.length ∧ Growth.valid (q ^ T) ds ∧ Growth.cost (q ^ T) ds ≤ b ∧ k = k % q + Growth.dot q ds es

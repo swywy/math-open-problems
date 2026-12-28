@@ -1,0 +1,213 @@
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+Lake version 5.0.0-src+7e01a1b (Lean version 4.28.0)
+Build completed successfully (1270 jobs).
+@Xu.sum_existence : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  G.IsTree →
+    ∃ (σ : V → ℕ),
+      Set.BijOn σ Set.univ (Set.Icc 1 (Fintype.card V)) ∧
+        ∑ e ∈ G.edgeFinset, Xu.edgeDiff σ e = Fintype.card V * (Fintype.card V - 1) / 2
+def Xu.edgeDiff.{u_1} : {V : Type u_1} → (V → ℕ) → Sym2 V → ℕ :=
+fun {V : Type u_1} (f : V → ℕ) => Sym2.lift ⟨fun (u v : V) => (f u).dist (f v), ⋯⟩
+def Nat.dist : ℕ → ℕ → ℕ :=
+fun (n m : ℕ) => n - m + (m - n)
+@Literal.question : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  G.IsTree →
+    ∃ (σ : V ≃ ↑(Set.Icc 1 (Fintype.card V))),
+      ∑ e ∈ G.edgeFinset, Sym2.lift ⟨fun (u v : V) => (↑↑(σ u) - ↑↑(σ v)).natAbs, ⋯⟩ e =
+        Fintype.card V * (Fintype.card V - 1) / 2
+'Xu.arrange_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Spacing.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.balance_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.uniform_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.congruent_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.offset_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.edges_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.by_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.exchange_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.exchange_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.sum_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Literal.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+Screened 16 proof files; 157 explicit declaration names
+'Xu.tree_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.solved_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.sum_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.rank_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Room' depends on axioms: [propext, Quot.sound]
+'Xu.room_of_bounds' depends on axioms: [propext, Quot.sound]
+'Xu.room_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.room_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.room_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.room_max_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.cap_compat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.half_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.third_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Exact' depends on axioms: [propext, Quot.sound]
+'Xu.Offset' depends on axioms: [propext, Quot.sound]
+'Xu.congruent_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.edgeDiff' depends on axioms: [propext, Quot.sound]
+'Xu.edgeDiff_mk' depends on axioms: [propext, Quot.sound]
+'Xu.Solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mem_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.edges_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.left_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.right_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.length_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_pos_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.drop_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Balanced' depends on axioms: [propext, Quot.sound]
+'Xu.mass_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.separate_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.separate_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.join_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.sum_modeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.add_to_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.rotate_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.rot_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.rot_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.flat_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mass_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.choose_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Compatible.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.lift_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.arrange_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.exchange_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.exchange_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.end_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.offset_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.offset_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.small_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.large_margins_of_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_almost_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.last_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.large_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.even_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.compensate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tri_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mass' depends on axioms: [propext, Quot.sound]
+'Xu.mom' depends on axioms: [propext, Quot.sound]
+'Xu.Places' depends on axioms: [propext, Quot.sound]
+'Xu.Places.le' depends on axioms: [propext, Quot.sound]
+'Xu.Places.mono' depends on axioms: [propext, Quot.sound]
+'Xu.Places.congr' depends on axioms: [propext, Quot.sound]
+'Xu.Places.add' depends on axioms: [propext, Quot.sound]
+'Xu.Places.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.reverse' depends on axioms: [propext, Quot.sound]
+'Xu.exists_places_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.exists_places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.insert_at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mass_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.card_le_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_congr' depends on axioms: [propext, Quot.sound]
+'Xu.mom_add' depends on axioms: [propext, Quot.sound]
+'Xu.mom_rev' depends on axioms: [propext, Quot.sound]
+'Xu.mom_le' depends on axioms: [propext, Quot.sound]
+'Xu.sum_positions_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.mom_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.active' depends on axioms: [propext, Quot.sound]
+'Xu.active_sub' depends on axioms: [propext, Quot.sound]
+'Xu.active_pos' depends on axioms: [propext, Quot.sound]
+'Xu.inactive_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.active_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.active_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.extend_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.first_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Places.last_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.reserve_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.head_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.tail_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.tail_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.active_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Spacing' depends on axioms: [propext, Quot.sound]
+'Xu.exists_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Spacing.pos' depends on axioms: [propext, Quot.sound]
+'Xu.Spacing.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Spacing.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.padded_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.lower' does not depend on any axioms
+'Xu.upper' does not depend on any axioms
+'Xu.lower_inj' depends on axioms: [propext, Quot.sound]
+'Xu.upper_inj' depends on axioms: [propext, Quot.sound]
+'Xu.lower_ne_upper' depends on axioms: [propext, Quot.sound]
+'Xu.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.onto_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.swap_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tailDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.headDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.inverted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.pos_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.lower_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.upper_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.rows_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.by_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.no_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.Rows.by_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.tight_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.one_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.select_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.balance_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.cap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.full_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.shift_to_small_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.shift_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Xu.uniform_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Literal.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: all explicit declarations within the allowlist. Both target theorems use exactly ['Classical.choice', 'Quot.sound', 'propext']
+replaying Literal
+replaying Xu.Slots
+replaying Xu.Congruent
+replaying Xu.Spacing
+replaying Xu.ParityBounds
+replaying Xu.Bounds
+replaying Xu.Edges
+replaying Xu.Modular
+replaying Xu.Rank
+replaying Xu.Parity
+replaying Xu.Join
+replaying Xu.Swap
+replaying Xu.Uniform
+replaying Xu.Moves
+replaying Xu.TwoSides
+replaying Xu
+PASS: replay from imports
+replaying Literal with --fresh
+PASS: fresh replay of Literal including its imports
+
+real	8m49.299s
+user	6m59.613s
+sys	0m40.921s
+exit code 0

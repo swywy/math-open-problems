@@ -1,0 +1,3 @@
+PASS width 5, 9 layers including loop, 12519 edges, 12 marked states, 28 marks
+PASS width 6, 3 layers including loop, 10090 edges, 14 marked states, 14 marks
+PASS width 7, 3 layers including loop, 42076 edges, 6 marked states, 6 marks

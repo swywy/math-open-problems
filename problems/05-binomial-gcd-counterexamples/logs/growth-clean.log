@@ -1,0 +1,459 @@
+No project oleans present
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+[compile] Chung/Base.lean
+[compile] Chung/Forms.lean
+[compile] Chung/Band.lean
+[compile] Growth/Primes.lean
+[compile] Growth/Energy.lean
+[compile] Growth/Ratio.lean
+[compile] Growth/Doubling.lean
+[compile] Growth/Cosets.lean
+[compile] Growth/PowerCosets.lean
+[compile] Growth/Blocks.lean
+[compile] Growth/Assign.lean
+[compile] Growth/Arrange.lean
+[compile] Growth/Sparse.lean
+[compile] Growth/Carries.lean
+[lemmas]
+'Growth.prime_for_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.mixed_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.power_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.fix_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.build_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.low_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+Growth.build_row {q T : ℕ} (hq : Nat.Prime q) (hT : 0 < T) (B : ℕ) :
+  ∃ es,
+    es ≠ [] ∧
+      Growth.good q (q ^ T) es ∧
+        B < Growth.row q (q ^ T) es ∧
+          2 ∣ Growth.row q (q ^ T) es ∧ 7 ∣ Growth.row q (q ^ T) es ∧ Growth.Covered q (q ^ T) T es
+Growth.low_form {q k b T : ℕ} {es : List ℕ} (hq : Nat.Prime q) (hg : Growth.good q (q ^ T) es)
+  (hk : k ≤ Growth.row q (q ^ T) es) (hkq : k % q ≠ 0) (hb : b ≤ T)
+  (hc : Growth.Budget q (Growth.row q (q ^ T) es) k b) :
+  ∃ ds, ds.length = es.length ∧ Growth.valid (q ^ T) ds ∧ Growth.cost (q ^ T) ds ≤ b ∧ k = k % q + Growth.dot q ds es
+[compile] Growth/Transfer.lean
+[compile] Growth/Width.lean
+[compile] Growth.lean
+'Growth.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.unbounded_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+[statement check]
+theorem Audit.literal : ∀ (q : ℕ),
+  Nat.Prime q →
+    ∀ (T : ℕ),
+      0 < T →
+        ∀ (B : ℕ),
+          ∃ n,
+            B < n ∧
+              2 < n ∧
+                Even n ∧
+                  ¬IsPrimePow n ∧
+                    (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+                      q ∣ n ∧
+                        ¬q ^ 2 ∣ n ∧
+                          (∃ P p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) ∧
+                            ∀ (P p e : ℕ),
+                              (Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) →
+                                have indices := {k ∈ Finset.range P | n - P < k ∧ n.gcd k = 1};
+                                have g := (Finset.image n.choose indices).gcd id;
+                                indices.Nonempty ∧
+                                  0 < g ∧ g ≠ n * p ∧ ↑T ≤ ↑(g.factorization q) - ↑((n * p).factorization q) :=
+fun q hq T hT B => Growth.unbounded_excess q hq T hT B
+'Audit.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+[replay]
+project module Chung.Base: 0 declarations
+project module Growth.Blocks: 58 declarations
+  excluded Growth.good._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.total._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.dot._unsafe_rec (unsafe=false, partial=true)
+  excluded Growth.cost._unsafe_rec (unsafe=false, partial=true)
+project module Growth.Primes: 21 declarations
+project module Growth.Energy: 12 declarations
+project module Growth.Ratio: 8 declarations
+project module Growth.Doubling: 9 declarations
+project module Growth.Cosets: 23 declarations
+  excluded Growth.sums._unsafe_rec (unsafe=false, partial=true)
+project module Growth.PowerCosets: 8 declarations
+project module Growth.Assign: 2 declarations
+project module Growth.Arrange: 21 declarations
+  excluded _private.Growth.Arrange.0.Growth.lists._unsafe_rec (unsafe=false, partial=true)
+project module Growth.Sparse: 33 declarations
+project module Growth.Carries: 32 declarations
+project module Chung.Forms: 55 declarations
+  excluded Chung.gap._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.value._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.mass._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.forms._unsafe_rec (unsafe=false, partial=true)
+  excluded Chung.Good._unsafe_rec (unsafe=false, partial=true)
+project module Chung.Band: 41 declarations
+project module Growth.Transfer: 31 declarations
+project module Growth.Width: 28 declarations
+project module Growth: 11 declarations
+modules=17, external direct imports=20, safe=382, unsafe/partial skipped=11
+replayed module Chung.Base: 0 safe declarations
+replayed module Growth.Blocks: 54 safe declarations
+replayed module Growth.Primes: 21 safe declarations
+replayed module Growth.Energy: 12 safe declarations
+replayed module Growth.Ratio: 8 safe declarations
+replayed module Growth.Doubling: 9 safe declarations
+replayed module Growth.Cosets: 22 safe declarations
+replayed module Growth.PowerCosets: 8 safe declarations
+replayed module Growth.Assign: 2 safe declarations
+replayed module Growth.Arrange: 20 safe declarations
+replayed module Growth.Sparse: 33 safe declarations
+replayed module Growth.Carries: 32 safe declarations
+replayed module Chung.Forms: 50 safe declarations
+replayed module Chung.Band: 41 safe declarations
+replayed module Growth.Transfer: 31 safe declarations
+replayed module Growth.Width: 28 safe declarations
+replayed module Growth: 11 safe declarations
+Rechecked all types and values against the input under their full names.
+checked: Growth.unbounded
+checked: Growth.infinitely_many
+checked: Growth.unbounded_excess
+checked: Growth.original
+checked: Growth.first_width
+checked: Growth.baseline_dvd
+checked: Growth.prime_for_powers
+checked: Growth.mixed_cosets
+checked: Growth.build_row
+checked: Growth.low_form
+Lean kernel replay PASS: 382 safe declarations, no project axioms.
+
+real	1m55.870s
+user	1m41.093s
+sys	0m32.409s
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'Growth.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.unbounded_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.first_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growth.baseline_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Growth.CommonDivisor : ℕ → ℕ → Prop :=
+fun n b => ∃ d, 1 < d ∧ ∀ (k : ℕ), b < k → k < n - b → d ∣ n.choose k
+def Growth.FirstWidth : ℕ → ℕ → Prop :=
+fun n b => Growth.CommonDivisor n b ∧ ∀ a < b, ¬Growth.CommonDivisor n a
+def Growth.Witness : ℕ → ℕ → ℕ → Prop :=
+fun q T n =>
+  2 < n ∧
+    q < n ∧
+      Even n ∧
+        ¬IsPrimePow n ∧
+          (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+            q ∣ n ∧
+              ¬q ^ 2 ∣ n ∧
+                n.factorization q = 1 ∧
+                  (∀ (k : ℕ), 1 < k → k + 1 < n → n.Coprime k → T + 2 ≤ (n.choose k).factorization q) ∧
+                    (∃ P p e, Chung.MaxPower n P p e) ∧
+                      ∀ (P p e : ℕ),
+                        Chung.MaxPower n P p e →
+                          (Chung.indices n P).Nonempty ∧
+                            0 < Chung.G n P ∧
+                              q ^ (T + 2) ∣ Chung.G n P ∧
+                                (n * p).factorization q + T ≤ (Chung.G n P).factorization q ∧
+                                  Chung.G n P ≠ n * p ∧
+                                    T ≤ Chung.δ n P p q ∧
+                                      ↑T ≤ Growth.excess n P p q ∧ Growth.FirstWidth n (n - P) ∧ n * p ∣ Chung.G n P
+Growth.unbounded (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) : ∃ n, B < n ∧ Growth.Witness q T n
+Growth.infinitely_many (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) : {n | Growth.Witness q T n}.Infinite
+Growth.unbounded_excess (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      2 < n ∧
+        Even n ∧
+          ¬IsPrimePow n ∧
+            (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+              q ∣ n ∧
+                ¬q ^ 2 ∣ n ∧
+                  (∃ P p e, Chung.MaxPower n P p e) ∧
+                    ∀ (P p e : ℕ),
+                      Chung.MaxPower n P p e →
+                        (Chung.indices n P).Nonempty ∧
+                          0 < Chung.G n P ∧
+                            Chung.G n P ≠ n * p ∧ ↑T ≤ ↑((Chung.G n P).factorization q) - ↑((n * p).factorization q)
+Growth.original (q : ℕ) (hq : Nat.Prime q) (T : ℕ) (hT : 0 < T) (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      2 < n ∧
+        q < n ∧
+          Even n ∧
+            ¬IsPrimePow n ∧
+              (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+                q ∣ n ∧
+                  ¬q ^ 2 ∣ n ∧
+                    (∀ (k : ℕ), 1 < k → k + 1 < n → n.gcd k = 1 → T + 2 ≤ (n.choose k).factorization q) ∧
+                      (∃ P p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) ∧
+                        ∀ (P p e : ℕ),
+                          (Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) →
+                            have common := fun b => ∃ d, 1 < d ∧ ∀ (k : ℕ), b < k → k < n - b → d ∣ n.choose k;
+                            ∃ b,
+                              common b ∧
+                                (∀ a < b, ¬common a) ∧
+                                  b = n - P ∧
+                                    have I := {k ∈ Finset.range (n - b) | b < k ∧ n.gcd k = 1};
+                                    have g := (Finset.image n.choose I).gcd id;
+                                    I.Nonempty ∧
+                                      0 < g ∧
+                                        n * p ∣ g ∧ g ≠ n * p ∧ ↑T ≤ ↑(g.factorization q) - ↑((n * p).factorization q)
+theorem Audit.literal : ∀ (q : ℕ),
+  Nat.Prime q →
+    ∀ (T : ℕ),
+      0 < T →
+        ∀ (B : ℕ),
+          ∃ n,
+            B < n ∧
+              2 < n ∧
+                Even n ∧
+                  ¬IsPrimePow n ∧
+                    (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+                      q ∣ n ∧
+                        ¬q ^ 2 ∣ n ∧
+                          (∃ P p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) ∧
+                            ∀ (P p e : ℕ),
+                              (Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) →
+                                have indices := {k ∈ Finset.range P | n - P < k ∧ n.gcd k = 1};
+                                have g := (Finset.image n.choose indices).gcd id;
+                                indices.Nonempty ∧
+                                  0 < g ∧ g ≠ n * p ∧ ↑T ≤ ↑(g.factorization q) - ↑((n * p).factorization q) :=
+fun q hq T hT B => Growth.unbounded_excess q hq T hT B
+'Audit.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 1021544 53343367 build/growth.ndjson
+558487e73c81054bb2b7deda4bd5f6600cf953b728c5d5b2bcb30f19b96cd014  build/growth.ndjson
+def Chung.MaxPower (n
+    x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47 n
+    a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  And (Nat.Prime n)
+    (And (LT.lt (OfNat.ofNat 0) a._@._internal._hyg.0)
+      (And
+        (Eq (HPow.hPow n a._@._internal._hyg.0)
+          x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+        (And
+          (LE.le x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+            n)
+          (forall (Q : Nat),
+          IsPrimePow Q → LE.le Q n → LE.le Q
+            x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))))
+
+def Chung.indices (n n : Nat) : Finset Nat :=
+  Finset.filter (fun (k : Nat) => And (LT.lt (HSub.hSub n n) k) (Nat.Coprime n k)) (Finset.range n)
+
+def Chung.B₁ (n n : Nat) : Finset Nat := Finset.image (Nat.choose n) (Chung.indices n n)
+
+def Chung.G (a._@._internal._hyg.0 n : Nat) : Nat := Finset.gcd (Chung.B₁ a._@._internal._hyg.0 n) id
+
+def Chung.δ (n P a._@._internal._hyg.0 n : Nat) : Nat :=
+  HSub.hSub (DFunLike.coe (Nat.factorization (Chung.G n P)) n)
+    (DFunLike.coe (Nat.factorization (HMul.hMul n a._@._internal._hyg.0)) n)
+
+def Growth.excess (n P m a._@._internal._hyg.0 : Nat) : Int :=
+  HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization (Chung.G n P)) a._@._internal._hyg.0))
+    (Nat.cast (DFunLike.coe (Nat.factorization (HMul.hMul n m)) a._@._internal._hyg.0))
+
+def Growth.CommonDivisor (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Exists
+    (fun (d : Nat) =>
+    And (LT.lt (OfNat.ofNat 1) d)
+      (forall (k : Nat),
+      LT.lt a._@._internal._hyg.0 k → LT.lt k (HSub.hSub n a._@._internal._hyg.0) → Dvd.dvd d
+        (Nat.choose n k)))
+
+def Growth.FirstWidth (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Growth.CommonDivisor n a._@._internal._hyg.0)
+    (forall (a : Nat), LT.lt a a._@._internal._hyg.0 → Not (Growth.CommonDivisor n a))
+
+def Growth.Witness (x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+    n a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  And (LT.lt (OfNat.ofNat 2) a._@._internal._hyg.0)
+    (And
+      (LT.lt x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+        a._@._internal._hyg.0)
+      (And (Even a._@._internal._hyg.0)
+        (And (Not (IsPrimePow a._@._internal._hyg.0))
+          (And
+            (forall (r : Nat),
+            Ne a._@._internal._hyg.0 (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+            (And
+              (Dvd.dvd
+                x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                a._@._internal._hyg.0)
+              (And
+                (Not
+                  (Dvd.dvd
+                    (HPow.hPow
+                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                      (OfNat.ofNat 2)) a._@._internal._hyg.0))
+                (And
+                  (Eq
+                    (DFunLike.coe (Nat.factorization a._@._internal._hyg.0)
+                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+                    (OfNat.ofNat 1))
+                  (And
+                    (forall (k : Nat),
+                    LT.lt (OfNat.ofNat 1) k → LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) a._@._internal._hyg.0 →
+                    Nat.Coprime a._@._internal._hyg.0 k → LE.le (HAdd.hAdd n (OfNat.ofNat 2))
+                      (DFunLike.coe (Nat.factorization (Nat.choose a._@._internal._hyg.0 k))
+                        x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                    (And
+                      (Exists
+                        (fun (P : Nat) =>
+                        Exists
+                          (fun (p : Nat) =>
+                          Exists (fun (e : Nat) => Chung.MaxPower a._@._internal._hyg.0 P p e))))
+                      (forall (P p e : Nat),
+                      Chung.MaxPower a._@._internal._hyg.0 P p e → And
+                        (Finset.Nonempty (Chung.indices a._@._internal._hyg.0 P))
+                        (And (LT.lt (OfNat.ofNat 0) (Chung.G a._@._internal._hyg.0 P))
+                          (And
+                            (Dvd.dvd
+                              (HPow.hPow
+                                x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                                (HAdd.hAdd n (OfNat.ofNat 2))) (Chung.G a._@._internal._hyg.0 P))
+                            (And
+                              (LE.le
+                                (HAdd.hAdd
+                                  (DFunLike.coe (Nat.factorization (HMul.hMul a._@._internal._hyg.0 p))
+                                    x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+                                  n)
+                                (DFunLike.coe (Nat.factorization (Chung.G a._@._internal._hyg.0 P))
+                                  x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                              (And (Ne (Chung.G a._@._internal._hyg.0 P) (HMul.hMul a._@._internal._hyg.0 p))
+                                (And
+                                  (LE.le n
+                                    (Chung.δ a._@._internal._hyg.0 P p
+                                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                                  (And
+                                    (LE.le (Nat.cast n)
+                                      (Growth.excess a._@._internal._hyg.0 P p
+                                        x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                                    (And
+                                      (Growth.FirstWidth a._@._internal._hyg.0
+                                        (HSub.hSub a._@._internal._hyg.0 P))
+                                      (Dvd.dvd (HMul.hMul a._@._internal._hyg.0 p)
+                                        (Chung.G a._@._internal._hyg.0 P)))))))))))))))))))
+
+theorem Growth.unbounded (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) (B : Nat) :
+  Exists (fun (n : Nat) => And (LT.lt B n) (Growth.Witness q T n)) :=
+  _
+
+theorem Growth.infinitely_many (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) :
+  Set.Infinite (setOf (fun (n : Nat) => Growth.Witness q T n)) :=
+  _
+
+theorem Growth.unbounded_excess (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T)
+  (B : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt B n)
+      (And (LT.lt (OfNat.ofNat 2) n)
+        (And (Even n)
+          (And (Not (IsPrimePow n))
+            (And (forall (r : Nat), Ne n (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+              (And (Dvd.dvd q n)
+                (And (Not (Dvd.dvd (HPow.hPow q (OfNat.ofNat 2)) n))
+                  (And
+                    (Exists
+                      (fun (P : Nat) =>
+                      Exists (fun (p : Nat) => Exists (fun (e : Nat) => Chung.MaxPower n P p e))))
+                    (forall (P p e : Nat),
+                    Chung.MaxPower n P p e → And (Finset.Nonempty (Chung.indices n P))
+                      (And (LT.lt (OfNat.ofNat 0) (Chung.G n P))
+                        (And (Ne (Chung.G n P) (HMul.hMul n p))
+                          (LE.le (Nat.cast T)
+                            (HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization (Chung.G n P)) q))
+                              (Nat.cast (DFunLike.coe (Nat.factorization (HMul.hMul n p)) q))))))))))))))) :=
+  _
+
+theorem Growth.original (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) (B : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt B n)
+      (And (LT.lt (OfNat.ofNat 2) n)
+        (And (LT.lt q n)
+          (And (Even n)
+            (And (Not (IsPrimePow n))
+              (And (forall (r : Nat), Ne n (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+                (And (Dvd.dvd q n)
+                  (And (Not (Dvd.dvd (HPow.hPow q (OfNat.ofNat 2)) n))
+                    (And
+                      (forall (k : Nat),
+                      LT.lt (OfNat.ofNat 1) k → LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) n → Eq (Nat.gcd n k)
+                          (OfNat.ofNat 1) →
+                      LE.le (HAdd.hAdd T (OfNat.ofNat 2))
+                        (DFunLike.coe (Nat.factorization (Nat.choose n k)) q))
+                      (And
+                        (Exists
+                          (fun (P : Nat) =>
+                          Exists
+                            (fun (p : Nat) =>
+                            Exists
+                              (fun (e : Nat) =>
+                              And (Nat.Prime p)
+                                (And (LT.lt (OfNat.ofNat 0) e)
+                                  (And (Eq (HPow.hPow p e) P)
+                                    (And (LE.le P n)
+                                      (forall (Q : Nat), IsPrimePow Q → LE.le Q n → LE.le Q P))))))))
+                        (forall (P p e : Nat),
+                        And (Nat.Prime p)
+                            (And (LT.lt (OfNat.ofNat 0) e)
+                              (And (Eq (HPow.hPow p e) P)
+                                (And (LE.le P n)
+                                  (forall (Q : Nat), IsPrimePow Q → LE.le Q n → LE.le Q P)))) →
+                        (let common : Nat → Sort 0 :=
+                          fun (b : Nat) =>
+                          Exists
+                            (fun (d : Nat) =>
+                            And (LT.lt (OfNat.ofNat 1) d)
+                              (forall (k : Nat),
+                              LT.lt b k → LT.lt k (HSub.hSub n b) → Dvd.dvd d (Nat.choose n k)));
+                        Exists
+                          (fun (b : Nat) =>
+                          And (common b)
+                            (And (forall (n : Nat), LT.lt n b → Not (common n))
+                              (And (Eq b (HSub.hSub n P))
+                                (let I : Finset Nat :=
+                                  Finset.filter
+                                    (fun (k : Nat) => And (LT.lt b k) (Eq (Nat.gcd n k) (OfNat.ofNat 1)))
+                                    (Finset.range (HSub.hSub n b));
+                                let g : Nat := Finset.gcd (Finset.image (Nat.choose n) I) id;
+                                And (Finset.Nonempty I)
+                                  (And (LT.lt (OfNat.ofNat 0) g)
+                                    (And (Dvd.dvd (HMul.hMul n p) g)
+                                      (And (Ne g (HMul.hMul n p))
+                                        (LE.le (Nat.cast T)
+                                          (HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization g) q))
+                                            (Nat.cast
+                                              (DFunLike.coe (Nat.factorization (HMul.hMul n p))
+                                                q))))))))))))))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11572 declarations with no errors
+
+real	0m16.206s
+user	0m14.743s
+sys	0m1.407s
+Metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b", "version": "4.24.0"}}
+SHA256 558487e73c81054bb2b7deda4bd5f6600cf953b728c5d5b2bcb30f19b96cd014
+Lines 1021544 expressions 941091 named declarations 11572
+Breakdown {'axiom': 3, 'ctors': 417, 'def': 2948, 'opaque': 3, 'quot': 4, 'recs': 353, 'thm': 7493, 'types': 351}
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Root union reaches 11572 named declarations
+Verified dependencies Nat.factorization_choose Finset.pluennecke_ruzsa_inequality_nsmul_sub_nsmul_add Growth.prime_for_powers Growth.mixed_cosets Growth.power_prime Growth.fix_balanced Growth.arrange Growth.build_row Growth.low_form Growth.interior_of_cover Growth.transfer Growth.first_width Growth.baseline_dvd Growth.tight Chung.MaxPower Chung.indices Chung.B₁ Chung.G Growth.excess Nat.Prime IsPrimePow Nat.gcd Nat.choose Nat.factorization Finset.range Finset.filter Finset.image Finset.gcd
+PASS. Export inventory and dependency edges only. Type checking is separate.
+
+real	2m26.158s
+user	2m8.284s
+sys	0m35.584s

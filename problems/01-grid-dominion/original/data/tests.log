@@ -1,0 +1,26 @@
+test_all_bounds (test_certificates.CertificateTests.test_all_bounds) ... ok
+test_core_imports (test_certificates.CertificateTests.test_core_imports) ... ok
+test_corner_cases_and_seams (test_certificates.CertificateTests.test_corner_cases_and_seams) ... ok
+test_corrupted_bounds (test_certificates.CertificateTests.test_corrupted_bounds) ... ok
+test_fixed_points_and_merger (test_certificates.CertificateTests.test_fixed_points_and_merger) ... ok
+test_recover_lean_bytes (test_certificates.CertificateTests.test_recover_lean_bytes) ... ok
+test_coefficients_and_component_audit (test_extras.Supplement.test_coefficients_and_component_audit) ... ok
+test_first_returns (test_extras.Supplement.test_first_returns) ... ok
+test_positive_rate_brackets (test_extras.Supplement.test_positive_rate_brackets) ... ok
+test_bad_inputs (test_research.GridProof.test_bad_inputs) ... ok
+test_cap_commutes (test_research.GridProof.test_cap_commutes) ... ok
+test_coordinate_boundaries (test_research.GridProof.test_coordinate_boundaries) ... ok
+test_direct_search_all_words (test_research.GridProof.test_direct_search_all_words) ... ok
+test_every_subset (test_research.GridProof.test_every_subset) ... ok
+test_full_enumeration_vs_published_small_values (test_research.GridProof.test_full_enumeration_vs_published_small_values) ... ok
+test_impostors (test_research.GridProof.test_impostors) ... ok
+test_pattern_completeness (test_research.GridProof.test_pattern_completeness) ... ok
+test_reject_modified_recurrence (test_research.GridProof.test_reject_modified_recurrence) ... ok
+test_series_direct_and_beyond_certificate (test_research.GridProof.test_series_direct_and_beyond_certificate) ... ok
+test_snapshots (test_research.GridProof.test_snapshots) ... ok
+test_state_graph (test_research.GridProof.test_state_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 5.688s
+
+OK

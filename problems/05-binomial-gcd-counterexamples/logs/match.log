@@ -1,0 +1,22 @@
+theorem Audit.literal : ∀ (q : ℕ),
+  Nat.Prime q →
+    ∀ (T : ℕ),
+      0 < T →
+        ∀ (B : ℕ),
+          ∃ n,
+            B < n ∧
+              2 < n ∧
+                Even n ∧
+                  ¬IsPrimePow n ∧
+                    (∀ (r : ℕ), n ≠ 2 ^ r + 2) ∧
+                      q ∣ n ∧
+                        ¬q ^ 2 ∣ n ∧
+                          (∃ P p e, Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) ∧
+                            ∀ (P p e : ℕ),
+                              (Nat.Prime p ∧ 0 < e ∧ p ^ e = P ∧ P ≤ n ∧ ∀ (R : ℕ), IsPrimePow R → R ≤ n → R ≤ P) →
+                                have indices := {k ∈ Finset.range P | n - P < k ∧ n.gcd k = 1};
+                                have g := (Finset.image n.choose indices).gcd id;
+                                indices.Nonempty ∧
+                                  0 < g ∧ g ≠ n * p ∧ ↑T ≤ ↑(g.factorization q) - ↑((n * p).factorization q) :=
+fun q hq T hT B => Growth.unbounded_excess q hq T hT B
+'Audit.literal' depends on axioms: [propext, Classical.choice, Quot.sound]

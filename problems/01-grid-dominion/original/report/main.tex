@@ -1,0 +1,445 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[paper=a4paper,top=24mm,bottom=23mm,left=21mm,right=21mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,xcolor}
+\usepackage[no-math]{fontspec}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .075em
+\usepackage[unicode,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarks=false]{hyperref}
+\definecolor{navy}{HTML}{143149}
+\definecolor{teal}{HTML}{00766C}
+\definecolor{amber}{HTML}{99531A}
+\definecolor{paper}{HTML}{ECF6F4}
+\definecolor{muted}{HTML}{435F71}
+\definecolor{ink}{HTML}{1B3444}
+\newcommand{\heading}[2]{%
+  {\sffamily\bfseries\color{teal}\fontsize{10.1}{14}\selectfont #1\par}
+  \vspace{3pt}{\sffamily\bfseries\color{navy}\fontsize{21}{29}\selectfont #2\par}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{teal}\fontsize{13}{18}\selectfont #1\par}\nobreak}
+\newcommand{\tagline}[1]{\par{\sffamily\color{muted}\fontsize{9.2}{14.1}\selectfont #1\par}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \colorbox{paper}{\parbox{\dimexpr\linewidth-18pt\relax}{\sffamily\color{navy}\fontsize{10.3}{16.7}\selectfont #1}}\endgroup\par}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{navy}#1}}
+\newcommand{\code}[1]{{\ttfamily\color{teal}#1}}
+\newcommand{\fig}[2]{\par{\centering\includegraphics[width=#1\linewidth]{#2}\par}}
+\newcommand{\blk}[1]{\texttt{#1}}
+\newcommand{\Z}{\zeta}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\note}[1]{\par{\sffamily\color{muted}\fontsize{9.5}{15.2}\selectfont #1\par}}
+\newcommand{\btable}{\par\begingroup\centering\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.28}\sffamily\fontsize{10.2}{14.2}\selectfont}
+\newcommand{\etable}{\par\endgroup}
+\newcommand{\source}{\href{https://www.mdpi.com/2227-7390/12/21/3408\#sec3-mathematics-12-03408}{Su 等，\textnormal{Dominion on Grids}，§3 猜想 1}}
+\newcommand{\pagebreakhere}{\vfill\newpage}
+\setlength{\parskip}{5.1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6.8pt}
+\setlength{\belowdisplayskip}{6.8pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5.2pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\jot}{4pt}
+\pagestyle{empty}
+\raggedbottom
+\makeatletter
+\newcommand{\inputrows}[1]{\@@input #1 }
+\makeatother
+\begin{document}
+\fontsize{10.85}{17.6}\selectfont\color{ink}
+
+{\sffamily\bfseries\color{teal}\fontsize{10.1}{14}\selectfont 组合数学研究报告 \quad / \quad 2026 年 12 月 27 日\par}
+\vspace{6pt}
+{\sffamily\bfseries\color{navy}\fontsize{25.2}{35}\selectfont 矩形网格的最小支配集计数\par}
+{\sffamily\color{muted}\fontsize{14.2}{22}\selectfont Su 等人猜想 1 的证明及全部最优解分类\par}
+\vspace{6pt}
+
+在普通矩形网格中选尽量少的点，使每个未选点都与至少一个选中点相邻。共有多少种选法？\source{} 提出了三族具体数值。下面给出这三项的证明，并列出每个长度上的所有最优选法。
+
+\sub{定理 1 \quad 对每个整数 \(k\ge 1\)，三行同时成立}
+\btable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+宽 \(m\) & 长 \(n\) & 最小基数 \(\gamma(m,n)\) & 取得最小值的集合数 \(\zeta(m,n)\)\\
+\midrule
+5 & \(5k+1\) & \(6k+2\) & \(k=1\) 时为 13，\(k\ge2\) 时为 8\\
+6 & \(7k+1\) & \(10k+2\) & 2\\
+7 & \(3k+1\) & \(5k+2\) & 2\\
+\bottomrule
+\end{tabular*}
+\etable
+原猜想问最后一列。本证明也推出支配数，不需要预置它的公式。各顶点有固定坐标，两个集合即便通过对称互换也分别计数。仅在包含关系下极小的支配集可能更大，不计入这里的答案。
+
+\fig{.965}{hero.pdf}
+\tagline{\key{图 1}\quad \(7\times7\) 网格的全部两种最优选法。大圆点是选中的 12 个顶点，浅黄色列被两个基本块共用。下方按列写出所选行号，例如 \blk{35} 代表同时选中第 3、5 行。}
+
+\sub{为什么长度增加了，选法却不再变多}
+宽 6 和宽 7 的解由一个短块反复拼接而成。第一块有两个方向可选，此后方向交替，重合列只计一次。宽 5 还可以独立改变两端，通常有 \(2\times2\times2=8\) 种选择。真正要证明的是没有其他同样小的选法。第 5 页逐边计算的上界恰好等于这些数值。
+\vfill
+\callout{\key{核验范围}\quad 原题和分类已通过 Lean 4.19.0 内核检查与回放。第 2 至 3 页给出短证明，第 4 至 5 页给出另一条与内核证明对应的论证。第 6 页复核两种固定点。第 8 至 10 页的附加结果不参与主定理证明。}
+\note{研究稿，尚未经过同行评审。公开检索未见同题的完整已公布解答，未据此主张优先权。}
+\newpage
+
+\heading{01 \quad 定义与建模}{为什么只需记住一列}
+令 \(G_{m,n}=P_m\,\square\,P_n\)。顶点 \((i,j)\) 满足 \(1\le i\le m,\ 1\le j\le n\)，两点的曼哈顿距离恰为 1 时有边。集合 \(S\) 支配该图，当且仅当每个顶点与某个 \(S\) 中点的距离至多为 1。上下、左右均不环绕。
+
+\sub{状态和边界}
+记 \(R=\{1,\ldots,m\}\)，一列的选点写作行集 \(X\subseteq R\)，该列在纵向上覆盖
+\[
+  V(X)=\{i\in R:\ \text{存在 }a\in X,\ |i-a|\le 1\}.
+\]
+从左到右读入列。要求末列之前的点均已受支配，末列所选行是 \(X\)，其中仍未受支配的行是 \(U\)。状态是 \((X,U)\)，满足 \(U\cap V(X)=\varnothing\)。空串对应 \((\varnothing,\varnothing)\)。
+
+\callout{\key{转移规则}\quad 当且仅当 \(U\subseteq Y\) 时可加入一列 \(Y\)。新状态为
+\(\bigl(Y, R\setminus(V(Y)\cup X)\bigr)\)，新增代价为 \(|Y|\)。最后只接受 \(U=\varnothing\) 的状态。}
+
+这是因为旧末列的遗漏只能由下一列同一行补上。新列已受支配的行恰好来自本列的纵向覆盖和前一列同一行的选点。继续向右添加列不会再影响更早的点。相同规则处理第一列，左侧没有可供支配的选点。
+
+\sub{例子 \quad 宽 5 的前三步}
+按列选取 \(\{1,3\},\{5\},\{2\}\)。第一列只缺第 5 行，迫使第二列选第 5 行。此时第二列的第 2 行还未受支配，于是第三列必须选择第 2 行。三个依次形成的状态为
+\[
+(\{1,3\},\{5\})\ \longrightarrow\ (\{5\},\{2\})\
+ \longrightarrow\ (\{2\},\{4\}).
+\]
+只有每步新状态的第一分量记录新增的选点。因而每个列串给出唯一的路径，沿着路径也能唯一还原列串。没有对称约化或多次计数。
+
+\sub{最小权与平局计数}
+令 \(d_n(s)\) 表示到达状态 \(s\) 的最小总权，\(c_n(s)\) 表示取得这个权的前缀数。初始空状态取 \((0,1)\)，不可达项为 \((\infty,0)\)。对每个目标分别取所有来边中的最小权，并将所有取到最小权的来边的个数相加。
+
+两个前缀若有相同状态，则能接的后缀完全相同，代价增量也相同，因此较重的前缀不可能出现在最优解中。不同前驱的前缀互不相交。最后对所有接受状态作一次相同的合并，就得到 \((\gamma,\zeta)\)。
+
+若写 \(w_{st}\) 为边权，则以上更新可以直接写成
+\[
+ d_{n+1}(t)=\min_{s\to t}\{d_n(s)+w_{st}\},\qquad
+ c_{n+1}(t)=\sum_{\substack{s\to t\\d_n(s)+w_{st}=d_{n+1}(t)}}c_n(s).
+\]
+\vfill
+\note{实现约定。Python 向右加列，Lean 用列表头向左加列。横向反射保持支配与权重，上述推理对两个方向都成立。位掩码的最低位表示第 1 行。}
+\newpage
+
+\heading{02 \quad 证明一}{从一对完整表推到任意长度}
+只比较相隔一个周期的答案，会漏掉当时未被接受、以后可能影响最优解的状态。这里比较的是\key{每一个状态}，包括暂时没有最优终解经过的状态。
+
+\sub{引理 1 \quad 截断个数仍可精确判定小答案}
+对个数使用 \(h(c)=\min(14,c)\)，代价保持原值。由于
+\[
+ h(a+b)=h\bigl(h(a)+h(b)\bigr),
+\]
+每步取最小并合并平局后截断，等价于最后才截断。只要读出的个数小于 14，读数就是真实个数。记所得完整表为 \(D_n\)。
+
+\sub{引理 2 \quad 整表平移可归纳}
+令 \(\tau_q\) 给每个有限代价加 \(q\)，保留个数和不可达项。记第 2 页的单列转移为 \(A\)，最终合并为 \(E\)。统一加常数不改变最小者或平局，故 \(A\tau_q=\tau_q A\)，\(E\tau_q=\tau_q E\)。若 \(D_{b+p}=\tau_q D_b\)，则对每个 \(j\ge0\)，
+\[
+ D_{b+p+j}=A^jD_{b+p}=A^j\tau_qD_b=\tau_q D_{b+j}.
+\]
+最终合并同样满足这个等式。全称结论来自这里的归纳。
+
+\sub{有限核验}
+下表逐项验证了上述等式。令 \(b=pK+1\)，最后两列给出应比较的长度。原始整数和两份截面保存在 \code{data/tables.jsonl}。
+\btable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+\toprule
+\(m\)& \(p\)& \(q\)& 状态数 & 转移数 & \(K\)& \(b\)& \(b+p\)\\
+\midrule
+5&5&6&99&1\,699&4&21&26\\
+6&7&10&239&7\,345&3&22&29\\
+7&3&5&577&31\,755&8&25&28\\
+\bottomrule
+\end{tabular*}\etable
+对 \(k=1,\ldots,K\) 按顺序合并终态，得到的 \((\gamma,\zeta)\) 为
+\[
+\begin{aligned}
+m=5\quad &(8,13),(14,8),(20,8),(26,8),\\
+m=6\quad &(12,2),(22,2),(32,2),\\
+m=7\quad &(7,2),(12,2),(17,2),(22,2),\\[-1pt]
+         &(27,2),(32,2),(37,2),(42,2).
+\end{aligned}
+\]
+个数均小于 14。由两个引理，从 \(k=K\) 起每多一个周期，最小权增加 \(q\)，精确个数不变。更短的题设长度已经逐一列出，定理 1 得证。\hfill\(\square\)
+
+\vfill
+\callout{\key{独立复查}\quad \code{python3 verify.py} 不读数据表，改用最后两列的原始掩码，并在右端补空列。三个截面因此各向后移一列。全部 \(1\,024+4\,096+16\,384=21\,504\) 个位置都通过比较。}
+\newpage
+\heading{03 \quad 结构定理}{怎样列出每一个最优解}
+\key{定理 2}\quad 对定理 1 的三类网格，下述构造不重不漏地给出全部最小支配集。仍按列记录所选行号，逆序仅改变列的先后次序。
+
+\fig{.97}{blocks.pdf}
+\tagline{\key{图 2}\quad 三个正向基本块，浅黄色端列各有两个选点。横向拼接时，相邻块共用一列。}
+\btable
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}clcr@{}}
+\toprule
+\(m\)& 正向基本块 & 列数 \(p+1\) & 选点数 \(q+2\)\\
+\midrule
+5 & \blk{13 5 2 4 1 35}&6&8\\
+6 & \blk{24 6 13 5 2 46 1 35}&8&12\\
+7 & \blk{35 17 4 26}&4&7\\
+\bottomrule
+\end{tabular*}\etable
+
+\sub{选择方向并重叠拼接}
+第一块任选正向或逆向，此后方向逐块交替。每块的末列与下一块的首列相同，把两列重合。每个基本块都在块内支配所有点，故拼接后仍然支配。列数和权重分别为
+\[
+     k(p+1)-(k-1)=pk+1,\qquad k(q+2)-2(k-1)=qk+2.
+\]
+宽 6 和 7 的两个方向有不同首列。由定理 1，这两种选法已经穷尽全部解。
+
+\sub{宽 5 的两个端点与五个例外}
+可将整串的开头两列替换成 \blk{3 15}，末尾两列替换成 \blk{15 3}。两项可独立选择是否替换。两个方向各有四种单块可逐点检查，均保持权重与支配性。第三列选第 2 行或第 4 行可判别方向，首末列是否只选第 3 行可判别两端的替换，故恰有八个互异的构造。
+
+仅当 \(k=1\) 时，再加入下列五个互异的支配串。每串恰有八个选点，与上面八串均不同。
+\begin{center}
+\begin{tabular}{lll}
+\blk{[3 15 3 1 45 2]}&\blk{[2 45 1 3 15 3]}&\blk{[3 15 3 3 15 3]}\\
+\blk{[3 15 3 5 12 4]}&\blk{[4 12 5 3 15 3]}&\\
+\end{tabular}
+\end{center}
+上述数目达到定理 1 的答案，因而没有遗漏。\hfill\(\square\)
+\vfill
+\note{源文件 \code{formal/Blocks.lean} 核对单块及例外。\code{python3 -m src.blocks 5 1} 可列出全部十三个解。}
+\newpage
+
+\heading{04 \quad 证明二 \quad / \quad Lean 主路线}{用局部不等式排除更小或更多的解}
+这条证明只需要第 2 页的状态语义和第 4 页的互异构造。它限制每个状态的最低权重和取等次数，避免枚举很长的前缀。
+
+\sub{可逐边核查的不变量}
+每层给状态 \(s\) 两个非负整数 \(H(s),C(s)\)。\(H=0\) 表示排除该状态。对长 \(n\)、权重为 \(W\) 的任何合法前缀，若其状态为 \(s\)，要求
+\begin{equation}
+     H(s)>0,\qquad 32+2pW\ \ge\ H(s)+2qn.
+\end{equation}
+该层在 \(s\) 使第二式取等的前缀至多有 \(C(s)\) 个。初层只有空状态，赋值 \((32,1)\)。从本层到下一层，对每条 \(H(s)>0\) 的边 \(s\to t\) 检查
+\begin{equation}
+     H'(t)>0,\qquad H(s)+2p\,w_{st}\ \ge\ H'(t)+2q.
+\end{equation}
+再对每个 \(t\) 检查 \(\sum_s C(s)\le C'(t)\)，其中只对式 (2) 中取等的来边求和。
+
+两式相加消去 \(H(s)\)，即为下一层的式 (1)。下一层取等要求两式都取等。由于新增列由 \(t\) 唯一确定，固定 \(s,t\) 时每个取等前缀至多产生一个取等扩展。对不同前驱相加就得到新的次数上界。因此这套检查足以归纳。
+
+\sub{终端检查与结论}
+设 \(T=32+2(2p-q)\)。对接受状态的正标签，核验 \(H\ge T\)，并汇总 \(H=T\) 时的 \(C\)。宽 5 逐层验至第 8 层，宽 6、7 验至第 2 层。最后一层还验了到自身的转移，所以可以无限次使用。
+\btable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clcrr@{}}
+\toprule
+\(m\)&使用的层& \(T\) & 取等次数上界& 该宽度核查的总边数\\
+\midrule
+5&第 6 层&40&13&\\
+5&第 8 层起&40&8&12\,519\\
+6&第 2 层起&40&2&10\,090\\
+7&第 2 层起&34&2&42\,076\\
+\bottomrule
+\end{tabular*}\etable
+当 \(n=pk+1\) 时，\(32+2p(qk+2)=T+2qn\)。代入式 (1) 得 \(W\ge qk+2\)。若取等，必须同时满足 \(H=T\) 和式 (1) 取等。第 4 页的构造达到上表全部上界，故它们已穷尽所有最优解。宽 5 的 \(k=1\) 用第 6 层，\(k\ge2\) 时 \(n\ge11\)。另两宽的首个长度分别为 8、4。定理 1 和 2 同时得证。\hfill\(\square\)
+\callout{\key{局部示例}\quad 宽 7 的稳定层有路径 \((20,0)\to(65,8)\to(8,34)\to(34,0)\)。四个 \(H\) 依次为 \(34,36,32,34\)，新增代价为 \(2,1,2\)。第一步 \(34+6\cdot2=36+10\)，其余两步也取等。每个状态都只有一个标记。}
+\vfill
+\note{完整标签见 \code{data/potentials.json}，每条依次记录 \(X,U,H,C\)，默认值为零。有限采样只用于提出标签，证明只用初值、式 (2)、容量和终端核验。}
+\newpage
+
+\heading{05 \quad 独立验证}{两种表示下的计数固定点}
+还可以完全保留精确计数，缩小需要检查的状态集合。以下使用一套前沿表示和一套原始双列表示。两者的固定点均由 \code{verify\_active.py} 从头重算。
+
+\sub{哪些状态能影响最终的个数}
+先检验全部代价向量 \(d_{b+p}=d_b+q\)。如第 3 页的归纳，代价从 \(b\) 起按此规则平移。若 \(d_n(s)+w_{st}=d_{n+1}(t)\)，称 \(s\to t\) 为该步的紧边。于是紧边及最优接受状态的选择每 \(p\) 步重复，计数只沿紧边相加。
+
+把 \(b+i\) 的相位设为 \(i\bmod p\)。从相位 0 的所有最优接受状态出发，沿紧边反向搜索至闭包，所得带相位的状态称为活状态。跨相位 \(p-1\) 到 0 时，目标的代价使用 \(b+p\) 处的值。闭包保证活状态的\key{全部}紧前驱都在其中。
+
+在这个闭包上，从相位 0 到下一次相位 0 是固定的线性映射。只要在 \(b,b+p\) 两端相位 0 的全部活状态计数相同，后续每个周期便保持相同。此时才可得出接受总数恒定。
+
+\sub{六个完整的相位零向量}
+前沿状态为 \((X,U)\)。双列状态 \((a,s)\) 记录最后两列，首列初始化为 \((\varnothing,s)\)。加入 \(t\) 要求 \(a\cup V(s)\cup t=R\)，新状态为 \((s,t)\)。这里直接以 \(a\cup V(s)=R\) 验收。三元组末项是计数，前两项采用\key{十进制位掩码}。
+
+\btable
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrl@{}}
+\toprule
+表示 & \(m\)& \(b\to b+p\)& 全周期活状态 & 相位 0 的全部活状态及计数\\
+\midrule
+前沿&5&\(16\to21\)&12&\blk{(4,0,4) (5,0,2) (20,0,2)}\\
+前沿&6&\(15\to22\)&14&\blk{(10,0,1) (20,0,1)}\\
+前沿&7&\(16\to19\)&6&\blk{(20,0,1) (34,0,1)}\\
+\midrule
+双列&5&\(16\to21\)&13&\blk{(1,20,2) (16,5,2) (17,4,4)}\\
+双列&6&\(15\to22\)&14&\blk{(1,20,1) (32,10,1)}\\
+双列&7&\(19\to22\)&6&\blk{(8,34,1) (65,20,1)}\\
+\bottomrule
+\end{tabular*}\etable
+六行的相位 0 活状态均恰为最优接受状态。相位 0 计数之和依次为 \(8,2,2\) 并重复。代价漂移依次为 \(6,10,5\)。所有起点以前的题设长度已由程序逐项检查，亦见第 3 页的短表。
+
+\callout{\key{为什么宽 5 有 12 和 13 两个数字？}\quad 双列映到前沿的公式为
+\((a,s)\mapsto(s,R\setminus(V(s)\cup a))\)。相位 4 的 \((2,17)\) 和 \((8,17)\) 都映为 \((17,4)\)。它们的后续选择相同，合并状态时应将取最小权的个数相加。}
+\sub{双列程序怎样避免重复计数}
+另一份程序 \code{verify.py} 固定 \(s,t\)，令 \(B=R\setminus(V(s)\cup t)\)。可行前驱恰为 \(a\supseteq B\)。程序逐行处理，把当前行不在 \(a\) 和在 \(a\) 的两类合并。这两类互斥，平局时可以直接相加。
+\vfill
+\note{本页专门的固定点核验使用 Python 精确整数。它与 Lean 采用的逐边证书及截断表路线分开。}
+\newpage
+
+\heading{06 \quad 复核}{Lean 究竟证明了什么}
+坐标版入口位于 \code{formal/Coordinates.lean}。定理的唯一参数是自然数 \(k\)，唯一前提是 \(1\le k\)。下列为等价排版，逐字输出见 \code{data/statements.log}。
+
+\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{%
+\begin{minipage}{\dimexpr\linewidth-18pt\relax}
+\ttfamily\small\color{navy}
+Grid.Coordinates.conjecture1 (k : Nat) (hk : 1 \(\le\) k) :\\
+\hspace*{1.1em}Result 5 (5*k+1) (6*k+2) (if k=1 then 13 else 8) \(\land\)\\
+\hspace*{1.1em}Result 6 (7*k+1) (10*k+2) 2 \(\land\)\\
+\hspace*{1.1em}Result 7 (3*k+1) (5*k+2) 2
+\end{minipage}}\endgroup
+
+\sub{对照图论定义}
+集合是 \(\mathbb N\times\mathbb N\) 上的布尔指示函数，在矩形外必须恒为假。行列均从 0 起，支配条件对每个矩形内的坐标要求存在一个距离至多为 1 的选点。自然数截断减法下，\((x-i)+(i-x)=|x-i|\)。按矩形内全部坐标逐点计数即为基数。
+
+\code{Result m n g z} 要求每个支配集的基数至少为 \(g\)，\(z>0\)，并存在长度恰为 \(z\) 的无重复列表。对任意集合，属于列表当且仅当它支配网格且基数为 \(g\)。正性保证最小值可达，充要条件和无重复性保证了精确计数。
+
+\sub{从语义到有限核验}
+\key{坐标与列串。}\quad \code{view\_inj} 和 \code{view\_surj} 证明固定长度的列串与坐标子集一一对应。\code{view\_dom} 和 \code{view\_weight} 分别保持支配性和基数。\code{Paths} 证明可行路径列表完备、没有重复。
+
+\key{证书与构造。}\quad \code{Energy} 形式化第 5 页不等式。\code{Scan} 和 \code{Reflection} 证明逐段检查足够。标签 \(H\) 存在自然数的字节偏移 \(2^m X+U\) 处，标记重复 \(C\) 次。\code{Numbers} 与 \code{Steps} 以 \code{decide +kernel} 验证有限条件。\code{Glue} 与 \code{Blocks} 形式化第 4 页的构造。\code{Proof} 合并上下界。
+
+\sub{实际检查与公理}
+主定理、坐标版及三个分类定理的 \code{\#print axioms} 均只列出
+\[
+\texttt{propext}\qquad \texttt{Classical.choice}\qquad\texttt{Quot.sound}.
+\]
+无未填证明或自加公理。15 个核心模块的 472 条安全声明还按各自的直接导入关系，用 Lean 内置内核逐模块回放。回放仍使用同一个 Lean 内核实现。
+
+\sub{反向检查}
+21 组测试包括直接枚举小图的全部子集，以及在 \(5\times6,5\times11,6\times8,7\times4,7\times7\) 上逐点分支求出全部最优集并比对。故意改动一个非终态计数、压低取等容量或选取只有标量吻合的过早起点，相关检查均拒绝错误输入。
+\vfill
+\callout{\key{信任边界}\quad 第 3 页的独立形式化 \code{Grid.Periodic.conjecture1} 和附录的 \code{Grid.Exact.fifteen} 各有三项 \code{native\_decide} 有限计算，额外依赖 \code{Lean.ofReduceBool}。原题主证明不导入这两条路线。}
+\newpage
+
+\heading{附录一 \quad 全长度推广}{怎样证明十五个生成函数}
+现在只固定宽 \(m=5,6,7\)，允许任意正长度。仍按各宽原有的 \(p=5,7,3\) 分组，取 \(1\le r\le p\)。用 \(r=p\) 表示被 \(p\) 整除的长度，避免引入零长度。定义
+\[
+       F_{m,r}(x)=\sum_{j\ge0}\zeta(m,r+pj)x^j.
+\]
+第 9 页列出全部分式。证明要点是保留\key{没有截断的整列计数向量}。
+
+\sub{一条可以逐列传递的关系}
+记 \(C_n=(c_n(s))_s\) 为第 2 页的精确计数向量。令 \(L(x)=\sum_{i=0}^d L_ix^i\)，\(L_0=1\)。对每个宽度，用整数运算逐状态核验
+\begin{equation}
+ d_{b+p}=d_b+q,\qquad \sum_{i=0}^{d}L_i C_{b+(d-i)p}=0.
+\end{equation}
+令 \(A=1-x,\ B=1+x,\ Q=1-2x^2-x^3-2x^5\)。以下 \(b\) 是用于此关系的起点，与正文的短证书分别选择。
+\btable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrclrr@{}}
+\toprule
+\(m\)& \(p\)&\(q\)& \(b\)& \(L(x)\)& \(d\)& \(b+dp\)\\
+\midrule
+5&5&6&29& \(A^5\)&5&54\\
+6&7&10&27& \(A^5\)&5&62\\
+7&3&5&36& \(A^3B^2Q^3\)&20&96\\
+\bottomrule
+\end{tabular*}\etable
+
+由代价平移，从 \(b\) 起，紧边矩阵 \(M_n\) 和选出最优接受状态的行向量 \(E_n\) 都满足步长 \(p\) 的周期关系。由于 \(C_{n+1}=M_n C_n\)，式 (3) 中的每一项在前进一步时都乘以同一个矩阵。因此把 \(b\) 替换为任意 \(n\ge b\)，第二个等式仍成立。又因 \(E_n C_n=\zeta(m,n)\)，同一关系也适用于答案。
+
+\sub{从向量到既约分式}
+若 \(r+pj\ge b+dp\)，取 \(n=r+pj-dp\)，可知 \([x^j](L F_{m,r})=0\)。故只需将更早的精确计数与 \(L\) 卷积至该界之前，就得到完整的分子。在有理数上约去公因子，令分母的常数项为 1，即得下页的 \(N/D\)。双列程序另行验证了截面关系、多项式交叉乘积与互素性。
+
+\sub{Lean 检查的精确含义}
+\code{Grid.Exact.fifteen} 对表中每一行证明 \(D(0)=1\)，并对所有 \(j\ge0\) 证明 \([x^j](DF_{m,r})=[x^j]N\)。它直接检查化简后的系数关系。乘积序列继承齐次递推，初始窗口必须安排在分子各系数已经结束之后，才能由全零窗口推出尾项全零。具体计算保留至长度 87、108、144。
+
+\vfill
+\note{有理函数等式已形式化。多项式互素性、后面的极点分析及有向图结构由独立程序或文中推理核查，不在该 Lean 定理的声明内。}
+\newpage
+\heading{附录二 \quad 精确结果}{任意正长度的最优解个数}
+对 \(m=5,6,7\) 各自使用 \(p=5,7,3\)。将 \(n\ge1\) 唯一地写成 \(n=r+pj\)，其中 \(1\le r\le p\)。下面的分子向量按\key{常数项在前}排列。记
+\[
+   A=1-x,\quad B=1+x,\quad Q=1-2x^2-x^3-2x^5.
+\]
+对同一行的分子 \(N\) 和分母 \(D\)，有
+\(\displaystyle \zeta(m,n)=[x^j]\frac{N(x)}{D(x)}\)。
+\btable
+\fontsize{9.4}{13.2}\selectfont
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrccl@{}}
+\toprule
+\(m\)&\(r\)&\(D\)&首项系数& \(N\) 的系数 \([a_0,a_1,\ldots]\)\\
+\midrule
+\inputrows{series-table.tex}
+\bottomrule
+\end{tabular*}\etable
+
+\tagline{星号表示指数增长，见第 10 页。最后一行分子有 21 项。数据来自 \code{data/series.json}。}
+
+\sub{如何读表}
+若 \(D=(1-x)^e\)，则对所有 \(j\ge0\)，系数是
+\[
+       \zeta(m,r+pj)=
+       \sum_{0\le i\le\min(j,\deg N)}
+       a_i\binom{j-i+e-1}{e-1}.
+\]
+所以 \(j\ge\deg N\) 时为关于 \(j\) 的多项式，次数 \(e-1\)，首项系数是 \(N(1)/(e-1)!\)。表中对应的数全为正。
+
+
+\[
+ F_{5,1}=\frac{3+10x-5x^2}{1-x},\qquad
+ F_{6,1}=\frac{1+x}{1-x},\qquad
+ F_{7,1}=\frac{8-6x}{1-x}.
+\]
+\note{原猜想对应以上三行。取 \(j=k\ge1\)，读出 \(13,8,8,\ldots\) 及两条 \(2,2,2,\ldots\)。}
+\vfill
+
+\newpage
+
+\heading{附录三 \quad 增长与结构}{宽 7 的两类指数增长}
+当 \(n=3j+1\) 且 \(j\ge1\) 时，只有两个最优解。再加一列或两列，最优解的数目随 \(j\) 呈指数增长，而且后一类还多一个线性因子。
+
+\fig{.975}{growth.pdf}
+\tagline{\key{图 3}\quad 横轴为 \(j\)，纵轴为对数刻度下的 \(\zeta(7,3j+r)\)。方块、圆点、三角分别对应 \(r=1,2,3\)。图中各点由精确分式生成，并与逐列计算逐项核对。}
+
+\sub{从极点求渐近式}
+令 \(\rho\) 为 \(Q\) 在 \((0,1)\) 内的根。\(Q\) 在此区间严格递减且变号，故根唯一且为单根。若 \(Q(z)=0\)，则 \(1\le 2|z|^2+|z|^3+2|z|^5\)，故 \(|z|\ge\rho\)。取等要求 \(z^2,z^3,z^5\) 同为正实数，推出 \(z=\rho\)。所以 \(\rho\) 是唯一模最小的根。
+
+设 \(\lambda=1/\rho\approx1.7235940708\)，\(v=-\rho Q'(\rho)\)，\(N_r\) 为相应分子。令
+\[
+ C_2=\frac{N_2(\rho)}{(1-\rho)^2 v}\approx11.35225,\qquad
+ C_3=\frac{N_3(\rho)}{(1-\rho)^3(1+\rho)v^2}\approx57.96837.
+\]
+互素性排除消去。由 \(Q(x)=v(1-x/\rho)+O((1-x/\rho)^2)\)，在部分分式中取该点最高阶主部，其余极点的模严格较大。因此
+\[
+ \zeta(7,3j+2)\sim C_2\lambda^j,\qquad
+ \zeta(7,3j+3)\sim C_3(j+1)\lambda^j.
+\]
+
+\sub{分母中 \(Q\) 的组合解释}
+在宽 7 的紧边相位图中有三个同构的分支强连通分量，每个有 46 个顶点和 56 条内部边。指定状态 \((4,80),(5,32)\) 及其上下镜像。到下一次碰到这四个状态为止，从前两个代表出发分别有 4 条和 3 条路径，另有镜像路径。按每三列计一次 \(x\)，合并镜像但保留重数，可得
+\[
+      M(x)=\begin{pmatrix}2x^2&2x^2\\2x^3&x^3\end{pmatrix},
+             \qquad \det(I-M(x))=Q(x).
+\]
+\vfill
+\note{上述结构由 \code{src/structure.py} 逐分量检查。精确根区间和常数区间见 \code{data/extras.log}。渐近式由第 9 页分式推出，不依赖结构解释。}
+\newpage
+
+\heading{资料与复现}{怎样独立复核这份证明}
+\sub{只核对原题}
+在解压后的 \code{research} 目录运行。Python 3.10 及以上版本只需标准库。可先单独取出第一条命令所用的文件，阅读其双列递推和边界处理。
+\begin{flushleft}
+\ttfamily\color{navy}\fontsize{9.9}{15.6}\selectfont
+python3 verify.py\\
+python3 verify\_bounds.py\\
+python3 verify\_active.py\\
+python3 -m unittest discover -s tests -v\\
+python3 formal/check.py --replay --statements
+\end{flushleft}
+最后一条使用 Lean 4.19.0，提交标识 \code{6caaee842e94}，无 Mathlib 依赖。程序从空目录构建。只编译主证明可省略两个选项。也可在同一次运行中追加 \mbox{\code{-{}-periodic -{}-series}}，检查两条附加路线。
+
+主证明的实际输出见 \code{data/lean.log} 与 \code{data/statements.log}。附加分式使用已有依赖单独检查，见 \code{data/lean\_series.log}。运行 \code{python3 verify\_series.py} 可用另一种状态表示复核分式。运行 \code{python3 verify\_extra.py} 可重算结构和数值区间。
+
+\sub{原题与相关研究}
+\key{[1]}\quad J. Su, J. Allagan, S. Gao, O. Malomo, W. Gao, E. Eyob.
+\href{https://www.mdpi.com/2227-7390/12/21/3408\#sec3-mathematics-12-03408}{Dominion on Grids}，Mathematics 12(21), 3408，2024。题源为第 3 节猜想 1 的 (a) 至 (c)。原文列有宽至 9、长至 20 的计算结果。
+
+\key{[2]}\quad S. Mertens. \href{https://arxiv.org/abs/2408.08053}{Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph}，2024。固定图的支配多项式最低非零项同时给出最小基数与个数。小网格另与 \href{https://oeis.org/A350820}{OEIS A350820} 比对。
+
+\key{[3]}\quad \href{https://web.eecs.umich.edu/~qstout/constantques.html}{Q. F. Stout 的网格支配问题页}列出 Livingston 与 Stout 关于定宽网格与最小权路径的早期工作。这里不主张转移方法的一般首创性。
+
+\key{[4]}\quad T. Bakhodirkhodzhaev. \href{https://doi.org/10.5281/zenodo.25152206}{Optimal Domination in Periodically Perforated Graphs}，2026 年 12 月 13 日版。该 AI 辅助工作涉及最优游走语言、有效正则性与完整向量关系。其\href{https://github.com/TimurAutomation/optimal-periodic-domination/blob/main/Article.en.tex}{公开全文}的具体算例为带孔网格，未见上述三条普通网格结论。
+
+\vfill
+\callout{\key{查重边界}\quad 截至 2026 年 12 月 27 日，已核原文、引文索引、预印本和公开 AI 解答记录，未发现同题完整解答。部分章节只能核对摘要，检索也不能排除遗漏。候选筛选、查重和试错经过见 \code{notes/}。本稿仅供复核，未经同行评审，未对外提交。}
+\end{document}

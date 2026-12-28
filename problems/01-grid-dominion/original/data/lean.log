@@ -1,0 +1,63 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Grid
+Checking Paths
+Checking Glue
+Checking Blocks
+'Grid.Rule.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.unique5' depends on axioms: [propext, Quot.sound]
+Checking Energy
+Checking Scan
+Checking Reflection
+Checking Numbers5
+'Grid.Energy.M5.rows88' depends on axioms: [propext, Quot.sound]
+Checking Steps5
+'Grid.Energy.M5.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Numbers6
+'Grid.Energy.M6.rows22' depends on axioms: [propext, Quot.sound]
+Checking Steps6
+'Grid.Energy.M6.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Numbers7
+'Grid.Energy.M7.rows22' depends on axioms: [propext, Quot.sound]
+Checking Steps7
+'Grid.Energy.M7.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Proof
+'Grid.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.classification7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coordinates
+'Grid.Coordinates.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS kernel-checked coordinate theorem, counts and classifications
+Replayed Grid (41 safe declarations)
+Replayed Paths (33 safe declarations)
+Replayed Glue (55 safe declarations)
+Replayed Blocks (44 safe declarations)
+Replayed Energy (52 safe declarations)
+Replayed Scan (19 safe declarations)
+Replayed Reflection (11 safe declarations)
+Replayed Numbers5 (37 safe declarations)
+Replayed Steps5 (38 safe declarations)
+Replayed Numbers6 (15 safe declarations)
+Replayed Steps6 (18 safe declarations)
+Replayed Numbers7 (31 safe declarations)
+Replayed Steps7 (18 safe declarations)
+Replayed Proof (13 safe declarations)
+Kernel replay PASS Grid.conjecture1
+Kernel replay PASS Grid.classification5
+Kernel replay PASS Grid.classification6
+Kernel replay PASS Grid.classification7
+Replayed Coordinates (47 safe declarations)
+Kernel replay PASS Grid.Coordinates.conjecture1
+Separate periodic proof (uses Lean.ofReduceBool)
+Checking Score
+Checking Transfer
+Checking Certificates
+Checking ViaPeriodic
+'Grid.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.periodic_answer' depends on axioms: [propext, Quot.sound]
+'Grid.Periodic.tail_count' depends on axioms: [propext, Quot.sound]
+'Grid.finite5' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Grid.finite6' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Grid.finite7' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Grid.Periodic.conjecture1' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS alternative periodic proof

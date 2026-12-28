@@ -1,0 +1,30 @@
+pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)
+Output written on Unbounded.pdf (9 pages, 208005 bytes).
+c0bc220517ce324181e8c6a98a9859e134d4b723209f7a44f4fede7421926dcd  Unbounded.pdf
+Second build byte-for-byte identical
+Pages:           9
+Page size:       595.276 x 841.89 pts (A4)
+File size:       208005 bytes
+Page  Type          URL
+   9  Annotation    https://arxiv.org/abs/2612.11603v1
+   9  Annotation    https://arxiv.org/pdf/2612.11603v1#page=11
+   9  Annotation    https://doi.org/10.1515/crll.1852.44.93
+   9  Annotation    https://doi.org/10.5281/zenodo.25564636
+   9  Annotation    https://github.com/the-omega-institute/trureturing/issues/42912#issuecomment-7993088884
+   9  Annotation    https://arxiv.org/abs/1101.3507v3
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+ETRDMR+NimbusSanL-Bold               Type 1            Custom           yes yes yes     53  0
+WBQZMN+URWPalladioL-Roma             Type 1            Custom           yes yes yes     54  0
+UWUYBB+URWPalladioL-Bold             Type 1            Custom           yes yes yes     55  0
+DWSWKO+URWPalladioL-Ital             Type 1            Custom           yes yes yes     56  0
+ANNFNI+CMSY10                        Type 1            Builtin          yes yes yes     57  0
+FWRUVM+PazoMath-Italic               Type 1            Builtin          yes yes yes     58  0
+SOSTRQ+CMR10                         Type 1            Builtin          yes yes yes     59  0
+VUABVQ+CMMI10                        Type 1            Builtin          yes yes yes     60  0
+KLDOKN+PazoMathBlackboardBold        Type 1            Builtin          yes yes yes     61  0
+OTTDVE+CMEX10                        Type 1            Builtin          yes yes yes     62  0
+ZFLSGT+MSBM10                        Type 1            Builtin          yes yes yes     63  0
+RCDSGU+NimbusSanL-Regu               Type 1            Custom           yes yes yes     66  0
+FLNSBA+PazoMath                      Type 1            Builtin          yes yes yes     82  0
+NCFMPN+LMMono10-Regular              Type 1            Custom           yes yes yes    164  0

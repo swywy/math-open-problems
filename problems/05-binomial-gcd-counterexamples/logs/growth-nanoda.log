@@ -1,0 +1,225 @@
+ 1021544 53343367 build/growth.ndjson
+558487e73c81054bb2b7deda4bd5f6600cf953b728c5d5b2bcb30f19b96cd014  build/growth.ndjson
+def Chung.MaxPower (n
+    x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47 n
+    a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  And (Nat.Prime n)
+    (And (LT.lt (OfNat.ofNat 0) a._@._internal._hyg.0)
+      (And
+        (Eq (HPow.hPow n a._@._internal._hyg.0)
+          x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+        (And
+          (LE.le x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+            n)
+          (forall (Q : Nat),
+          IsPrimePow Q → LE.le Q n → LE.le Q
+            x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))))
+
+def Chung.indices (n n : Nat) : Finset Nat :=
+  Finset.filter (fun (k : Nat) => And (LT.lt (HSub.hSub n n) k) (Nat.Coprime n k)) (Finset.range n)
+
+def Chung.B₁ (n n : Nat) : Finset Nat := Finset.image (Nat.choose n) (Chung.indices n n)
+
+def Chung.G (a._@._internal._hyg.0 n : Nat) : Nat := Finset.gcd (Chung.B₁ a._@._internal._hyg.0 n) id
+
+def Chung.δ (n P a._@._internal._hyg.0 n : Nat) : Nat :=
+  HSub.hSub (DFunLike.coe (Nat.factorization (Chung.G n P)) n)
+    (DFunLike.coe (Nat.factorization (HMul.hMul n a._@._internal._hyg.0)) n)
+
+def Growth.excess (n P m a._@._internal._hyg.0 : Nat) : Int :=
+  HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization (Chung.G n P)) a._@._internal._hyg.0))
+    (Nat.cast (DFunLike.coe (Nat.factorization (HMul.hMul n m)) a._@._internal._hyg.0))
+
+def Growth.CommonDivisor (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Exists
+    (fun (d : Nat) =>
+    And (LT.lt (OfNat.ofNat 1) d)
+      (forall (k : Nat),
+      LT.lt a._@._internal._hyg.0 k → LT.lt k (HSub.hSub n a._@._internal._hyg.0) → Dvd.dvd d
+        (Nat.choose n k)))
+
+def Growth.FirstWidth (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Growth.CommonDivisor n a._@._internal._hyg.0)
+    (forall (a : Nat), LT.lt a a._@._internal._hyg.0 → Not (Growth.CommonDivisor n a))
+
+def Growth.Witness (x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+    n a._@._internal._hyg.0 :
+    Nat) :
+  Sort 0 :=
+  And (LT.lt (OfNat.ofNat 2) a._@._internal._hyg.0)
+    (And
+      (LT.lt x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+        a._@._internal._hyg.0)
+      (And (Even a._@._internal._hyg.0)
+        (And (Not (IsPrimePow a._@._internal._hyg.0))
+          (And
+            (forall (r : Nat),
+            Ne a._@._internal._hyg.0 (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+            (And
+              (Dvd.dvd
+                x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                a._@._internal._hyg.0)
+              (And
+                (Not
+                  (Dvd.dvd
+                    (HPow.hPow
+                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                      (OfNat.ofNat 2)) a._@._internal._hyg.0))
+                (And
+                  (Eq
+                    (DFunLike.coe (Nat.factorization a._@._internal._hyg.0)
+                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+                    (OfNat.ofNat 1))
+                  (And
+                    (forall (k : Nat),
+                    LT.lt (OfNat.ofNat 1) k → LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) a._@._internal._hyg.0 →
+                    Nat.Coprime a._@._internal._hyg.0 k → LE.le (HAdd.hAdd n (OfNat.ofNat 2))
+                      (DFunLike.coe (Nat.factorization (Nat.choose a._@._internal._hyg.0 k))
+                        x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                    (And
+                      (Exists
+                        (fun (P : Nat) =>
+                        Exists
+                          (fun (p : Nat) =>
+                          Exists (fun (e : Nat) => Chung.MaxPower a._@._internal._hyg.0 P p e))))
+                      (forall (P p e : Nat),
+                      Chung.MaxPower a._@._internal._hyg.0 P p e → And
+                        (Finset.Nonempty (Chung.indices a._@._internal._hyg.0 P))
+                        (And (LT.lt (OfNat.ofNat 0) (Chung.G a._@._internal._hyg.0 P))
+                          (And
+                            (Dvd.dvd
+                              (HPow.hPow
+                                x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47
+                                (HAdd.hAdd n (OfNat.ofNat 2))) (Chung.G a._@._internal._hyg.0 P))
+                            (And
+                              (LE.le
+                                (HAdd.hAdd
+                                  (DFunLike.coe (Nat.factorization (HMul.hMul a._@._internal._hyg.0 p))
+                                    x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47)
+                                  n)
+                                (DFunLike.coe (Nat.factorization (Chung.G a._@._internal._hyg.0 P))
+                                  x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                              (And (Ne (Chung.G a._@._internal._hyg.0 P) (HMul.hMul a._@._internal._hyg.0 p))
+                                (And
+                                  (LE.le n
+                                    (Chung.δ a._@._internal._hyg.0 P p
+                                      x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                                  (And
+                                    (LE.le (Nat.cast n)
+                                      (Growth.excess a._@._internal._hyg.0 P p
+                                        x._@.Init.Data.Nat.Basic.2875213658._hygCtx.20.Init.Data.Nat.Basic.2875213658._hygCtx._hyg.47))
+                                    (And
+                                      (Growth.FirstWidth a._@._internal._hyg.0
+                                        (HSub.hSub a._@._internal._hyg.0 P))
+                                      (Dvd.dvd (HMul.hMul a._@._internal._hyg.0 p)
+                                        (Chung.G a._@._internal._hyg.0 P)))))))))))))))))))
+
+theorem Growth.unbounded (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) (B : Nat) :
+  Exists (fun (n : Nat) => And (LT.lt B n) (Growth.Witness q T n)) :=
+  _
+
+theorem Growth.infinitely_many (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) :
+  Set.Infinite (setOf (fun (n : Nat) => Growth.Witness q T n)) :=
+  _
+
+theorem Growth.unbounded_excess (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T)
+  (B : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt B n)
+      (And (LT.lt (OfNat.ofNat 2) n)
+        (And (Even n)
+          (And (Not (IsPrimePow n))
+            (And (forall (r : Nat), Ne n (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+              (And (Dvd.dvd q n)
+                (And (Not (Dvd.dvd (HPow.hPow q (OfNat.ofNat 2)) n))
+                  (And
+                    (Exists
+                      (fun (P : Nat) =>
+                      Exists (fun (p : Nat) => Exists (fun (e : Nat) => Chung.MaxPower n P p e))))
+                    (forall (P p e : Nat),
+                    Chung.MaxPower n P p e → And (Finset.Nonempty (Chung.indices n P))
+                      (And (LT.lt (OfNat.ofNat 0) (Chung.G n P))
+                        (And (Ne (Chung.G n P) (HMul.hMul n p))
+                          (LE.le (Nat.cast T)
+                            (HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization (Chung.G n P)) q))
+                              (Nat.cast (DFunLike.coe (Nat.factorization (HMul.hMul n p)) q))))))))))))))) :=
+  _
+
+theorem Growth.original (q : Nat) (hq : Nat.Prime q) (T : Nat) (hT : LT.lt (OfNat.ofNat 0) T) (B : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    And (LT.lt B n)
+      (And (LT.lt (OfNat.ofNat 2) n)
+        (And (LT.lt q n)
+          (And (Even n)
+            (And (Not (IsPrimePow n))
+              (And (forall (r : Nat), Ne n (HAdd.hAdd (HPow.hPow (OfNat.ofNat 2) r) (OfNat.ofNat 2)))
+                (And (Dvd.dvd q n)
+                  (And (Not (Dvd.dvd (HPow.hPow q (OfNat.ofNat 2)) n))
+                    (And
+                      (forall (k : Nat),
+                      LT.lt (OfNat.ofNat 1) k → LT.lt (HAdd.hAdd k (OfNat.ofNat 1)) n → Eq (Nat.gcd n k)
+                          (OfNat.ofNat 1) →
+                      LE.le (HAdd.hAdd T (OfNat.ofNat 2))
+                        (DFunLike.coe (Nat.factorization (Nat.choose n k)) q))
+                      (And
+                        (Exists
+                          (fun (P : Nat) =>
+                          Exists
+                            (fun (p : Nat) =>
+                            Exists
+                              (fun (e : Nat) =>
+                              And (Nat.Prime p)
+                                (And (LT.lt (OfNat.ofNat 0) e)
+                                  (And (Eq (HPow.hPow p e) P)
+                                    (And (LE.le P n)
+                                      (forall (Q : Nat), IsPrimePow Q → LE.le Q n → LE.le Q P))))))))
+                        (forall (P p e : Nat),
+                        And (Nat.Prime p)
+                            (And (LT.lt (OfNat.ofNat 0) e)
+                              (And (Eq (HPow.hPow p e) P)
+                                (And (LE.le P n)
+                                  (forall (Q : Nat), IsPrimePow Q → LE.le Q n → LE.le Q P)))) →
+                        (let common : Nat → Sort 0 :=
+                          fun (b : Nat) =>
+                          Exists
+                            (fun (d : Nat) =>
+                            And (LT.lt (OfNat.ofNat 1) d)
+                              (forall (k : Nat),
+                              LT.lt b k → LT.lt k (HSub.hSub n b) → Dvd.dvd d (Nat.choose n k)));
+                        Exists
+                          (fun (b : Nat) =>
+                          And (common b)
+                            (And (forall (n : Nat), LT.lt n b → Not (common n))
+                              (And (Eq b (HSub.hSub n P))
+                                (let I : Finset Nat :=
+                                  Finset.filter
+                                    (fun (k : Nat) => And (LT.lt b k) (Eq (Nat.gcd n k) (OfNat.ofNat 1)))
+                                    (Finset.range (HSub.hSub n b));
+                                let g : Nat := Finset.gcd (Finset.image (Nat.choose n) I) id;
+                                And (Finset.Nonempty I)
+                                  (And (LT.lt (OfNat.ofNat 0) g)
+                                    (And (Dvd.dvd (HMul.hMul n p) g)
+                                      (And (Ne g (HMul.hMul n p))
+                                        (LE.le (Nat.cast T)
+                                          (HSub.hSub (Nat.cast (DFunLike.coe (Nat.factorization g) q))
+                                            (Nat.cast
+                                              (DFunLike.coe (Nat.factorization (HMul.hMul n p))
+                                                q))))))))))))))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 11572 declarations with no errors
+
+real	0m16.206s
+user	0m14.743s
+sys	0m1.407s
