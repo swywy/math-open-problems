@@ -116,5 +116,4 @@ Third-party software and materials retain their original notices and license ter
 
 | Avatar | Collaborator | GitHub | Repository role |
 |---|---|---|---|
-| <img src="https://avatars.githubusercontent.com/u/110097861?v=4" width="60" height="60" alt="swywy" /> | swywy | [@swywy](https://github.com/swywy) | Repository owner · Admin |
 | <img src="https://avatars.githubusercontent.com/u/289752461?v=4" width="60" height="60" alt="rhinolorin-hue" /> | Rhinolorin | [@rhinolorin-hue](https://github.com/rhinolorin-hue) | Collaborator · Write |
