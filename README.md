@@ -4,7 +4,7 @@
 
 **Research archive (28 December 2026).** All five scoped results, including the stronger theorem for problem 05, are accompanied by complete English mathematical proofs and formal source.
 
-A research archive of AI-assisted work performed with GPT-6.3 Astra in Codex Cloud in December 2026, with scholarly English manuscripts prepared with Dot, source citations, mathematical arguments, machine-checking records and reproducibility instructions. These are **research manuscripts, not refereed publications**. The listed conclusions are scoped to the cited questions; priority is not established. AI involvement is explicitly disclosed; neither the original problem authors nor any institution is represented as endorsing the results.
+A research archive of AI-assisted work performed with GPT-6.3 Astra in Codex Cloud in December 2026, with scholarly  manuscripts prepared , source citations, mathematical arguments, machine-checking records and reproducibility instructions. These are **research manuscripts, not refereed publications**. The listed conclusions are scoped to the cited questions; priority is not established. AI involvement is explicitly disclosed; neither the original problem authors nor any institution is represented as endorsing the results.
 
 ## Results
 
