@@ -38,3 +38,7 @@ For result 05, the final [English research paper](problems/05-binomial-gcd-count
 本仓库汇集五道公开数学研究问题的证明或反例。完整数学论证、实际机器核验日志、原始文献入口及复现代码分别保存在各题目录。原始问题作者并非本研究的合作者。未经同行评审，不能保证独立首创，亦未宣称解决超出各题所列范围的重大猜想。欢迎以精确命题和可复现证据为基础进行审查。
 
 Third-party software and materials retain their original notices and license terms. No blanket project license has been selected.
+
+## Collaborators
+
+<a href="https://github.com/rhinolorin-hue"><img src="https://avatars.githubusercontent.com/u/289752461?v=4" width="64" height="64" alt="@rhinolorin-hue"></a>
